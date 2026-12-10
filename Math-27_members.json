@@ -1,0 +1,217 @@
+{
+  "fields": [
+    {
+      "name": "TWO",
+      "type": "Fraction",
+      "code": "Fraction TWO;"
+    },
+    {
+      "name": "ONE",
+      "type": "Fraction",
+      "code": "Fraction ONE;"
+    },
+    {
+      "name": "ZERO",
+      "type": "Fraction",
+      "code": "Fraction ZERO;"
+    },
+    {
+      "name": "FOUR_FIFTHS",
+      "type": "Fraction",
+      "code": "Fraction FOUR_FIFTHS;"
+    },
+    {
+      "name": "ONE_FIFTH",
+      "type": "Fraction",
+      "code": "Fraction ONE_FIFTH;"
+    },
+    {
+      "name": "ONE_HALF",
+      "type": "Fraction",
+      "code": "Fraction ONE_HALF;"
+    },
+    {
+      "name": "ONE_QUARTER",
+      "type": "Fraction",
+      "code": "Fraction ONE_QUARTER;"
+    },
+    {
+      "name": "ONE_THIRD",
+      "type": "Fraction",
+      "code": "Fraction ONE_THIRD;"
+    },
+    {
+      "name": "THREE_FIFTHS",
+      "type": "Fraction",
+      "code": "Fraction THREE_FIFTHS;"
+    },
+    {
+      "name": "THREE_QUARTERS",
+      "type": "Fraction",
+      "code": "Fraction THREE_QUARTERS;"
+    },
+    {
+      "name": "TWO_FIFTHS",
+      "type": "Fraction",
+      "code": "Fraction TWO_FIFTHS;"
+    },
+    {
+      "name": "TWO_QUARTERS",
+      "type": "Fraction",
+      "code": "Fraction TWO_QUARTERS;"
+    },
+    {
+      "name": "TWO_THIRDS",
+      "type": "Fraction",
+      "code": "Fraction TWO_THIRDS;"
+    },
+    {
+      "name": "MINUS_ONE",
+      "type": "Fraction",
+      "code": "Fraction MINUS_ONE;"
+    },
+    {
+      "name": "serialVersionUID",
+      "type": "long",
+      "code": "long serialVersionUID;"
+    },
+    {
+      "name": "denominator",
+      "type": "int",
+      "code": "int denominator;"
+    },
+    {
+      "name": "numerator",
+      "type": "int",
+      "code": "int numerator;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "abs",
+      "signature": "abs()",
+      "code": "    public Fraction abs() {\n        Fraction ret;\n        if (numerator >= 0) {\n            ret = this;\n        } else {\n            ret = negate();\n        }\n        return ret;\n    }"
+    },
+    {
+      "name": "compareTo",
+      "signature": "compareTo(Fraction object)",
+      "code": "    public int compareTo(Fraction object) {\n        long nOd = ((long) numerator) * object.denominator;\n        long dOn = ((long) denominator) * object.numerator;\n        return (nOd < dOn) ? -1 : ((nOd > dOn) ? +1 : 0);\n    }"
+    },
+    {
+      "name": "doubleValue",
+      "signature": "doubleValue()",
+      "code": "    public double doubleValue() {\n        return (double)numerator / (double)denominator;\n    }"
+    },
+    {
+      "name": "equals",
+      "signature": "equals(Object other)",
+      "code": "    public boolean equals(Object other) {\n        if (this == other) {\n            return true;\n        }\n        if (other instanceof Fraction) {\n            // since fractions are always in lowest terms, numerators and\n            // denominators can be compared directly for equality.\n            Fraction rhs = (Fraction)other;\n            return (numerator == rhs.numerator) &&\n                (denominator == rhs.denominator);\n        }\n        return false;\n    }"
+    },
+    {
+      "name": "floatValue",
+      "signature": "floatValue()",
+      "code": "    public float floatValue() {\n        return (float)doubleValue();\n    }"
+    },
+    {
+      "name": "getDenominator",
+      "signature": "getDenominator()",
+      "code": "    public int getDenominator() {\n        return denominator;\n    }"
+    },
+    {
+      "name": "getNumerator",
+      "signature": "getNumerator()",
+      "code": "    public int getNumerator() {\n        return numerator;\n    }"
+    },
+    {
+      "name": "hashCode",
+      "signature": "hashCode()",
+      "code": "    public int hashCode() {\n        return 37 * (37 * 17 + numerator) + denominator;\n    }"
+    },
+    {
+      "name": "intValue",
+      "signature": "intValue()",
+      "code": "    public int intValue() {\n        return (int)doubleValue();\n    }"
+    },
+    {
+      "name": "longValue",
+      "signature": "longValue()",
+      "code": "    public long longValue() {\n        return (long)doubleValue();\n    }"
+    },
+    {
+      "name": "negate",
+      "signature": "negate()",
+      "code": "    public Fraction negate() {\n        if (numerator==Integer.MIN_VALUE) {\n            throw new MathArithmeticException(LocalizedFormats.OVERFLOW_IN_FRACTION, numerator, denominator);\n        }\n        return new Fraction(-numerator, denominator);\n    }"
+    },
+    {
+      "name": "reciprocal",
+      "signature": "reciprocal()",
+      "code": "    public Fraction reciprocal() {\n        return new Fraction(denominator, numerator);\n    }"
+    },
+    {
+      "name": "add",
+      "signature": "add(Fraction fraction)",
+      "code": "    public Fraction add(Fraction fraction) {\n        return addSub(fraction, true /* add */);\n    }"
+    },
+    {
+      "name": "add",
+      "signature": "add(int i)",
+      "code": "    public Fraction add(final int i) {\n        return new Fraction(numerator + i * denominator, denominator);\n    }"
+    },
+    {
+      "name": "subtract",
+      "signature": "subtract(Fraction fraction)",
+      "code": "    public Fraction subtract(Fraction fraction) {\n        return addSub(fraction, false /* subtract */);\n    }"
+    },
+    {
+      "name": "subtract",
+      "signature": "subtract(int i)",
+      "code": "    public Fraction subtract(final int i) {\n        return new Fraction(numerator - i * denominator, denominator);\n    }"
+    },
+    {
+      "name": "addSub",
+      "signature": "addSub(Fraction fraction, boolean isAdd)",
+      "code": "    private Fraction addSub(Fraction fraction, boolean isAdd) {\n        if (fraction == null) {\n            throw new NullArgumentException(LocalizedFormats.FRACTION);\n        }\n        // zero is identity for addition.\n        if (numerator == 0) {\n            return isAdd ? fraction : fraction.negate();\n        }\n        if (fraction.numerator == 0) {\n            return this;\n        }\n        // if denominators are randomly distributed, d1 will be 1 about 61%\n        // of the time.\n        int d1 = ArithmeticUtils.gcd(denominator, fraction.denominator);\n        if (d1==1) {\n            // result is ( (u*v' +/- u'v) / u'v')\n            int uvp = ArithmeticUtils.mulAndCheck(numerator, fraction.denominator);\n            int upv = ArithmeticUtils.mulAndCheck(fraction.numerator, denominator);\n            return new Fraction\n                (isAdd ? ArithmeticUtils.addAndCheck(uvp, upv) :\n                 ArithmeticUtils.subAndCheck(uvp, upv),\n                 ArithmeticUtils.mulAndCheck(denominator, fraction.denominator));\n        }\n        // the quantity 't' requires 65 bits of precision; see knuth 4.5.1\n        // exercise 7.  we're going to use a BigInteger.\n        // t = u(v'/d1) +/- v(u'/d1)\n        BigInteger uvp = BigInteger.valueOf(numerator)\n        .multiply(BigInteger.valueOf(fraction.denominator/d1));\n        BigInteger upv = BigInteger.valueOf(fraction.numerator)\n        .multiply(BigInteger.valueOf(denominator/d1));\n        BigInteger t = isAdd ? uvp.add(upv) : uvp.subtract(upv);\n        // but d2 doesn't need extra precision because\n        // d2 = gcd(t,d1) = gcd(t mod d1, d1)\n        int tmodd1 = t.mod(BigInteger.valueOf(d1)).intValue();\n        int d2 = (tmodd1==0)?d1:ArithmeticUtils.gcd(tmodd1, d1);\n\n        // result is (t/d2) / (u'/d1)(v'/d2)\n        BigInteger w = t.divide(BigInteger.valueOf(d2));\n        if (w.bitLength() > 31) {\n            throw new MathArithmeticException(LocalizedFormats.NUMERATOR_OVERFLOW_AFTER_MULTIPLY,\n                                              w);\n        }\n        return new Fraction (w.intValue(),\n                ArithmeticUtils.mulAndCheck(denominator/d1,\n                        fraction.denominator/d2));\n    }"
+    },
+    {
+      "name": "multiply",
+      "signature": "multiply(Fraction fraction)",
+      "code": "    public Fraction multiply(Fraction fraction) {\n        if (fraction == null) {\n            throw new NullArgumentException(LocalizedFormats.FRACTION);\n        }\n        if (numerator == 0 || fraction.numerator == 0) {\n            return ZERO;\n        }\n        // knuth 4.5.1\n        // make sure we don't overflow unless the result *must* overflow.\n        int d1 = ArithmeticUtils.gcd(numerator, fraction.denominator);\n        int d2 = ArithmeticUtils.gcd(fraction.numerator, denominator);\n        return getReducedFraction\n        (ArithmeticUtils.mulAndCheck(numerator/d1, fraction.numerator/d2),\n                ArithmeticUtils.mulAndCheck(denominator/d2, fraction.denominator/d1));\n    }"
+    },
+    {
+      "name": "multiply",
+      "signature": "multiply(int i)",
+      "code": "    public Fraction multiply(final int i) {\n        return new Fraction(numerator * i, denominator);\n    }"
+    },
+    {
+      "name": "divide",
+      "signature": "divide(Fraction fraction)",
+      "code": "    public Fraction divide(Fraction fraction) {\n        if (fraction == null) {\n            throw new NullArgumentException(LocalizedFormats.FRACTION);\n        }\n        if (fraction.numerator == 0) {\n            throw new MathArithmeticException(LocalizedFormats.ZERO_FRACTION_TO_DIVIDE_BY,\n                                              fraction.numerator, fraction.denominator);\n        }\n        return multiply(fraction.reciprocal());\n    }"
+    },
+    {
+      "name": "divide",
+      "signature": "divide(int i)",
+      "code": "    public Fraction divide(final int i) {\n        return new Fraction(numerator, denominator * i);\n    }"
+    },
+    {
+      "name": "percentageValue",
+      "signature": "percentageValue()",
+      "code": "    public double percentageValue() {\n        return multiply(100).doubleValue();\n    }"
+    },
+    {
+      "name": "getReducedFraction",
+      "signature": "getReducedFraction(int numerator, int denominator)",
+      "code": "    public static Fraction getReducedFraction(int numerator, int denominator) {\n        if (denominator == 0) {\n            throw new MathArithmeticException(LocalizedFormats.ZERO_DENOMINATOR_IN_FRACTION,\n                                              numerator, denominator);\n        }\n        if (numerator==0) {\n            return ZERO; // normalize zero.\n        }\n        // allow 2^k/-2^31 as a valid fraction (where k>0)\n        if (denominator==Integer.MIN_VALUE && (numerator&1)==0) {\n            numerator/=2; denominator/=2;\n        }\n        if (denominator < 0) {\n            if (numerator==Integer.MIN_VALUE ||\n                    denominator==Integer.MIN_VALUE) {\n                throw new MathArithmeticException(LocalizedFormats.OVERFLOW_IN_FRACTION,\n                                                  numerator, denominator);\n            }\n            numerator = -numerator;\n            denominator = -denominator;\n        }\n        // simplify fraction.\n        int gcd = ArithmeticUtils.gcd(numerator, denominator);\n        numerator /= gcd;\n        denominator /= gcd;\n        return new Fraction(numerator, denominator);\n    }"
+    },
+    {
+      "name": "toString",
+      "signature": "toString()",
+      "code": "    public String toString() {\n        String str = null;\n        if (denominator == 1) {\n            str = Integer.toString(numerator);\n        } else if (numerator == 0) {\n            str = \"0\";\n        } else {\n            str = numerator + \" / \" + denominator;\n        }\n        return str;\n    }"
+    },
+    {
+      "name": "getField",
+      "signature": "getField()",
+      "code": "    public FractionField getField() {\n        return FractionField.getInstance();\n    }"
+    }
+  ]
+}

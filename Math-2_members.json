@@ -1,0 +1,117 @@
+{
+  "fields": [
+    {
+      "name": "serialVersionUID",
+      "type": "long",
+      "code": "long serialVersionUID;"
+    },
+    {
+      "name": "numberOfSuccesses",
+      "type": "int",
+      "code": "int numberOfSuccesses;"
+    },
+    {
+      "name": "populationSize",
+      "type": "int",
+      "code": "int populationSize;"
+    },
+    {
+      "name": "sampleSize",
+      "type": "int",
+      "code": "int sampleSize;"
+    },
+    {
+      "name": "numericalVariance",
+      "type": "double",
+      "code": "double numericalVariance;"
+    },
+    {
+      "name": "numericalVarianceIsCalculated",
+      "type": "boolean",
+      "code": "boolean numericalVarianceIsCalculated;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "cumulativeProbability",
+      "signature": "cumulativeProbability(int x)",
+      "code": "    public double cumulativeProbability(int x) {\n        double ret;\n\n        int[] domain = getDomain(populationSize, numberOfSuccesses, sampleSize);\n        if (x < domain[0]) {\n            ret = 0.0;\n        } else if (x >= domain[1]) {\n            ret = 1.0;\n        } else {\n            ret = innerCumulativeProbability(domain[0], x, 1);\n        }\n\n        return ret;\n    }"
+    },
+    {
+      "name": "getDomain",
+      "signature": "getDomain(int n, int m, int k)",
+      "code": "    private int[] getDomain(int n, int m, int k) {\n        return new int[] { getLowerDomain(n, m, k), getUpperDomain(m, k) };\n    }"
+    },
+    {
+      "name": "getLowerDomain",
+      "signature": "getLowerDomain(int n, int m, int k)",
+      "code": "    private int getLowerDomain(int n, int m, int k) {\n        return FastMath.max(0, m - (n - k));\n    }"
+    },
+    {
+      "name": "getNumberOfSuccesses",
+      "signature": "getNumberOfSuccesses()",
+      "code": "    public int getNumberOfSuccesses() {\n        return numberOfSuccesses;\n    }"
+    },
+    {
+      "name": "getPopulationSize",
+      "signature": "getPopulationSize()",
+      "code": "    public int getPopulationSize() {\n        return populationSize;\n    }"
+    },
+    {
+      "name": "getSampleSize",
+      "signature": "getSampleSize()",
+      "code": "    public int getSampleSize() {\n        return sampleSize;\n    }"
+    },
+    {
+      "name": "getUpperDomain",
+      "signature": "getUpperDomain(int m, int k)",
+      "code": "    private int getUpperDomain(int m, int k) {\n        return FastMath.min(k, m);\n    }"
+    },
+    {
+      "name": "probability",
+      "signature": "probability(int x)",
+      "code": "    public double probability(int x) {\n        double ret;\n\n        int[] domain = getDomain(populationSize, numberOfSuccesses, sampleSize);\n        if (x < domain[0] || x > domain[1]) {\n            ret = 0.0;\n        } else {\n            double p = (double) sampleSize / (double) populationSize;\n            double q = (double) (populationSize - sampleSize) / (double) populationSize;\n            double p1 = SaddlePointExpansion.logBinomialProbability(x,\n                    numberOfSuccesses, p, q);\n            double p2 =\n                SaddlePointExpansion.logBinomialProbability(sampleSize - x,\n                    populationSize - numberOfSuccesses, p, q);\n            double p3 =\n                SaddlePointExpansion.logBinomialProbability(sampleSize, populationSize, p, q);\n            ret = FastMath.exp(p1 + p2 - p3);\n        }\n\n        return ret;\n    }"
+    },
+    {
+      "name": "upperCumulativeProbability",
+      "signature": "upperCumulativeProbability(int x)",
+      "code": "    public double upperCumulativeProbability(int x) {\n        double ret;\n\n        final int[] domain = getDomain(populationSize, numberOfSuccesses, sampleSize);\n        if (x <= domain[0]) {\n            ret = 1.0;\n        } else if (x > domain[1]) {\n            ret = 0.0;\n        } else {\n            ret = innerCumulativeProbability(domain[1], x, -1);\n        }\n\n        return ret;\n    }"
+    },
+    {
+      "name": "innerCumulativeProbability",
+      "signature": "innerCumulativeProbability(int x0, int x1, int dx)",
+      "code": "    private double innerCumulativeProbability(int x0, int x1, int dx) {\n        double ret = probability(x0);\n        while (x0 != x1) {\n            x0 += dx;\n            ret += probability(x0);\n        }\n        return ret;\n    }"
+    },
+    {
+      "name": "getNumericalMean",
+      "signature": "getNumericalMean()",
+      "code": "    public double getNumericalMean() {\n        return (double) (getSampleSize() * getNumberOfSuccesses()) / (double) getPopulationSize();\n    }"
+    },
+    {
+      "name": "getNumericalVariance",
+      "signature": "getNumericalVariance()",
+      "code": "    public double getNumericalVariance() {\n        if (!numericalVarianceIsCalculated) {\n            numericalVariance = calculateNumericalVariance();\n            numericalVarianceIsCalculated = true;\n        }\n        return numericalVariance;\n    }"
+    },
+    {
+      "name": "calculateNumericalVariance",
+      "signature": "calculateNumericalVariance()",
+      "code": "    protected double calculateNumericalVariance() {\n        final double N = getPopulationSize();\n        final double m = getNumberOfSuccesses();\n        final double n = getSampleSize();\n        return (n * m * (N - n) * (N - m)) / (N * N * (N - 1));\n    }"
+    },
+    {
+      "name": "getSupportLowerBound",
+      "signature": "getSupportLowerBound()",
+      "code": "    public int getSupportLowerBound() {\n        return FastMath.max(0,\n                            getSampleSize() + getNumberOfSuccesses() - getPopulationSize());\n    }"
+    },
+    {
+      "name": "getSupportUpperBound",
+      "signature": "getSupportUpperBound()",
+      "code": "    public int getSupportUpperBound() {\n        return FastMath.min(getNumberOfSuccesses(), getSampleSize());\n    }"
+    },
+    {
+      "name": "isSupportConnected",
+      "signature": "isSupportConnected()",
+      "code": "    public boolean isSupportConnected() {\n        return true;\n    }"
+    }
+  ]
+}

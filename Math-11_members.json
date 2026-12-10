@@ -1,0 +1,62 @@
+{
+  "fields": [
+    {
+      "name": "means",
+      "type": "double",
+      "code": "double means;"
+    },
+    {
+      "name": "covarianceMatrix",
+      "type": "RealMatrix",
+      "code": "RealMatrix covarianceMatrix;"
+    },
+    {
+      "name": "covarianceMatrixInverse",
+      "type": "RealMatrix",
+      "code": "RealMatrix covarianceMatrixInverse;"
+    },
+    {
+      "name": "covarianceMatrixDeterminant",
+      "type": "double",
+      "code": "double covarianceMatrixDeterminant;"
+    },
+    {
+      "name": "samplingMatrix",
+      "type": "RealMatrix",
+      "code": "RealMatrix samplingMatrix;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "getMeans",
+      "signature": "getMeans()",
+      "code": "    public double[] getMeans() {\n        return MathArrays.copyOf(means);\n    }"
+    },
+    {
+      "name": "getCovariances",
+      "signature": "getCovariances()",
+      "code": "    public RealMatrix getCovariances() {\n        return covarianceMatrix.copy();\n    }"
+    },
+    {
+      "name": "density",
+      "signature": "density(double vals)",
+      "code": "    public double density(final double[] vals) throws DimensionMismatchException {\n        final int dim = getDimension();\n        if (vals.length != dim) {\n            throw new DimensionMismatchException(vals.length, dim);\n        }\n\n        return FastMath.pow(2 * FastMath.PI, -dim / 2) *\n            FastMath.pow(covarianceMatrixDeterminant, -0.5) *\n            getExponentTerm(vals);\n    }"
+    },
+    {
+      "name": "getStandardDeviations",
+      "signature": "getStandardDeviations()",
+      "code": "    public double[] getStandardDeviations() {\n        final int dim = getDimension();\n        final double[] std = new double[dim];\n        final double[][] s = covarianceMatrix.getData();\n        for (int i = 0; i < dim; i++) {\n            std[i] = FastMath.sqrt(s[i][i]);\n        }\n        return std;\n    }"
+    },
+    {
+      "name": "sample",
+      "signature": "sample()",
+      "code": "    public double[] sample() {\n        final int dim = getDimension();\n        final double[] normalVals = new double[dim];\n\n        for (int i = 0; i < dim; i++) {\n            normalVals[i] = random.nextGaussian();\n        }\n\n        final double[] vals = samplingMatrix.operate(normalVals);\n\n        for (int i = 0; i < dim; i++) {\n            vals[i] += means[i];\n        }\n\n        return vals;\n    }"
+    },
+    {
+      "name": "getExponentTerm",
+      "signature": "getExponentTerm(double values)",
+      "code": "    private double getExponentTerm(final double[] values) {\n        final double[] centered = new double[values.length];\n        for (int i = 0; i < centered.length; i++) {\n            centered[i] = values[i] - getMeans()[i];\n        }\n        final double[] preMultiplied = covarianceMatrixInverse.preMultiply(centered);\n        double sum = 0;\n        for (int i = 0; i < preMultiplied.length; i++) {\n            sum += preMultiplied[i] * centered[i];\n        }\n        return FastMath.exp(-0.5 * sum);\n    }"
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+[
+  {
+    "type": "method",
+    "name": "createFloat",
+    "signature": "createFloat(String)",
+    "score": 1.0,
+    "reasons": [
+      "name 'createFloat' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)",
+      "shared tokens ['create'] (text)"
+    ],
+    "code": "Float createFloat(final String str) {        if (str == null) {            return null;        }        return Float.valueOf(str);    }"
+  },
+  {
+    "type": "method",
+    "name": "createDouble",
+    "signature": "createDouble(String)",
+    "score": 1.0,
+    "reasons": [
+      "name 'createDouble' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)",
+      "shared tokens ['create'] (text)"
+    ],
+    "code": "Double createDouble(final String str) {        if (str == null) {            return null;        }        return Double.valueOf(str);    }"
+  },
+  {
+    "type": "method",
+    "name": "createInteger",
+    "signature": "createInteger(String)",
+    "score": 1.0,
+    "reasons": [
+      "name 'createInteger' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)",
+      "shared tokens ['create'] (text)"
+    ],
+    "code": "Integer createInteger(final String str) {        if (str == null) {            return null;        }        // decode() handles 0xAABD and 0777 (hex and octal) as well.        return Integer.decode(str);    }"
+  },
+  {
+    "type": "method",
+    "name": "createLong",
+    "signature": "createLong(String)",
+    "score": 1.0,
+    "reasons": [
+      "name 'createLong' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)",
+      "shared tokens ['create'] (text)"
+    ],
+    "code": "Long createLong(final String str) {        if (str == null) {            return null;        }        return Long.decode(str);    }"
+  },
+  {
+    "type": "method",
+    "name": "createBigInteger",
+    "signature": "createBigInteger(String)",
+    "score": 1.0,
+    "reasons": [
+      "name 'createBigInteger' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)",
+      "shared tokens ['create'] (text)"
+    ],
+    "code": "BigInteger createBigInteger(final String str) {        if (str == null) {            return null;        }        int pos = 0; // offset within string        int radix = 10;        boolean negate = false; // need to negate later?        if (str.startsWith(\"-\")) {            negate = true;            pos = 1;        }        if (str.startsWith(\"0x\", pos) || str.startsWith(\"0x\", pos)) { // hex            radix = 16;            pos += 2;        } else if (str.startsWith(\"#\", pos)) { // alternative hex (allowed by Long/Integer)            radix = 16;            pos ++;        } else if (str.startsWith(\"0\", pos) && str.length() > pos + 1) { // octal; so long as there are additional digits            radix = 8;            pos ++;        } // default is to treat as decimal        final BigInteger value = new BigInteger(str.substring(pos), radix);        return negate ? value.negate() : value;    }"
+  },
+  {
+    "type": "method",
+    "name": "createBigDecimal",
+    "signature": "createBigDecimal(String)",
+    "score": 1.0,
+    "reasons": [
+      "name 'createBigDecimal' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)",
+      "shared tokens ['create'] (text)"
+    ],
+    "code": "BigDecimal createBigDecimal(final String str) {        if (str == null) {            return null;        }        // handle JDK1.3.1 bug where \"\" throws IndexOutOfBoundsException        if (StringUtils.isBlank(str)) {            throw new NumberFormatException(\"A blank string is not a valid number\");        }        if (str.trim().startsWith(\"--\")) {            // this is protection for poorness in java.lang.BigDecimal.            // it accepts this as a legal value, but it does not appear             // to be in specification of class. OS X Java parses it to             // a wrong value.            throw new NumberFormatException(str + \" is not a valid number.\");        }        return new BigDecimal(str);    }"
+  },
+  {
+    "type": "method",
+    "name": "isAllZeros",
+    "signature": "isAllZeros(String)",
+    "score": 0.8,
+    "reasons": [
+      "name 'isAllZeros' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)"
+    ],
+    "code": "boolean isAllZeros(final String str) {        if (str == null) {            return true;        }        for (int i = str.length() - 1; i >= 0; i--) {            if (str.charAt(i) != '0') {                return false;            }        }        return str.length() > 0;    }"
+  },
+  {
+    "type": "method",
+    "name": "isDigits",
+    "signature": "isDigits(String)",
+    "score": 0.8,
+    "reasons": [
+      "name 'isDigits' used in buggy method body (dataflow)",
+      "called by buggy method (call-graph strong)"
+    ],
+    "code": "boolean isDigits(final String str) {        if (StringUtils.isEmpty(str)) {            return false;        }        for (int i = 0; i < str.length(); i++) {            if (!Character.isDigit(str.charAt(i))) {                return false;            }        }        return true;    }"
+  },
+  {
+    "type": "field",
+    "name": "LONG_ZERO",
+    "signature": "LONG_ZERO",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Long LONG_ZERO = Long.valueOf(0L);"
+  },
+  {
+    "type": "field",
+    "name": "LONG_ONE",
+    "signature": "LONG_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Long LONG_ONE = Long.valueOf(1L);"
+  },
+  {
+    "type": "field",
+    "name": "LONG_MINUS_ONE",
+    "signature": "LONG_MINUS_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Long LONG_MINUS_ONE = Long.valueOf(-1L);"
+  },
+  {
+    "type": "field",
+    "name": "INTEGER_ZERO",
+    "signature": "INTEGER_ZERO",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Integer INTEGER_ZERO = Integer.valueOf(0);"
+  },
+  {
+    "type": "field",
+    "name": "INTEGER_ONE",
+    "signature": "INTEGER_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Integer INTEGER_ONE = Integer.valueOf(1);"
+  },
+  {
+    "type": "field",
+    "name": "INTEGER_MINUS_ONE",
+    "signature": "INTEGER_MINUS_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Integer INTEGER_MINUS_ONE = Integer.valueOf(-1);"
+  },
+  {
+    "type": "field",
+    "name": "SHORT_ZERO",
+    "signature": "SHORT_ZERO",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Short SHORT_ZERO = Short.valueOf((short) 0);"
+  },
+  {
+    "type": "field",
+    "name": "SHORT_ONE",
+    "signature": "SHORT_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Short SHORT_ONE = Short.valueOf((short) 1);"
+  },
+  {
+    "type": "field",
+    "name": "SHORT_MINUS_ONE",
+    "signature": "SHORT_MINUS_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Short SHORT_MINUS_ONE = Short.valueOf((short) -1);"
+  },
+  {
+    "type": "field",
+    "name": "BYTE_ZERO",
+    "signature": "BYTE_ZERO",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Byte BYTE_ZERO = Byte.valueOf((byte) 0);"
+  },
+  {
+    "type": "field",
+    "name": "BYTE_ONE",
+    "signature": "BYTE_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Byte BYTE_ONE = Byte.valueOf((byte) 1);"
+  },
+  {
+    "type": "field",
+    "name": "BYTE_MINUS_ONE",
+    "signature": "BYTE_MINUS_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Byte BYTE_MINUS_ONE = Byte.valueOf((byte) -1);"
+  },
+  {
+    "type": "field",
+    "name": "DOUBLE_ZERO",
+    "signature": "DOUBLE_ZERO",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Double DOUBLE_ZERO = Double.valueOf(0.0d);"
+  },
+  {
+    "type": "field",
+    "name": "DOUBLE_ONE",
+    "signature": "DOUBLE_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Double DOUBLE_ONE = Double.valueOf(1.0d);"
+  },
+  {
+    "type": "field",
+    "name": "DOUBLE_MINUS_ONE",
+    "signature": "DOUBLE_MINUS_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Double DOUBLE_MINUS_ONE = Double.valueOf(-1.0d);"
+  },
+  {
+    "type": "field",
+    "name": "FLOAT_ZERO",
+    "signature": "FLOAT_ZERO",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Float FLOAT_ZERO = Float.valueOf(0.0f);"
+  },
+  {
+    "type": "field",
+    "name": "FLOAT_ONE",
+    "signature": "FLOAT_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Float FLOAT_ONE = Float.valueOf(1.0f);"
+  },
+  {
+    "type": "field",
+    "name": "FLOAT_MINUS_ONE",
+    "signature": "FLOAT_MINUS_ONE",
+    "score": 0.0,
+    "reasons": [],
+    "code": "Float FLOAT_MINUS_ONE = Float.valueOf(-1.0f);"
+  },
+  {
+    "type": "method",
+    "name": "toInt",
+    "signature": "toInt(String)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "int toInt(final String str) {        return toInt(str, 0);    }"
+  },
+  {
+    "type": "method",
+    "name": "toInt",
+    "signature": "toInt(String, int)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "int toInt(final String str, final int defaultValue) {        if(str == null) {            return defaultValue;        }        try {            return Integer.parseInt(str);        } catch (final NumberFormatException nfe) {            return defaultValue;        }    }"
+  },
+  {
+    "type": "method",
+    "name": "toLong",
+    "signature": "toLong(String)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "long toLong(final String str) {        return toLong(str, 0L);    }"
+  },
+  {
+    "type": "method",
+    "name": "toLong",
+    "signature": "toLong(String, long)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "long toLong(final String str, final long defaultValue) {        if (str == null) {            return defaultValue;        }        try {            return Long.parseLong(str);        } catch (final NumberFormatException nfe) {            return defaultValue;        }    }"
+  },
+  {
+    "type": "method",
+    "name": "toFloat",
+    "signature": "toFloat(String)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "float toFloat(final String str) {        return toFloat(str, 0.0f);    }"
+  },
+  {
+    "type": "method",
+    "name": "toFloat",
+    "signature": "toFloat(String, float)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "float toFloat(final String str, final float defaultValue) {      if (str == null) {          return defaultValue;      }           try {          return Float.parseFloat(str);      } catch (final NumberFormatException nfe) {          return defaultValue;      }    }"
+  },
+  {
+    "type": "method",
+    "name": "toDouble",
+    "signature": "toDouble(String)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "double toDouble(final String str) {        return toDouble(str, 0.0d);    }"
+  },
+  {
+    "type": "method",
+    "name": "toDouble",
+    "signature": "toDouble(String, double)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "double toDouble(final String str, final double defaultValue) {      if (str == null) {          return defaultValue;      }      try {          return Double.parseDouble(str);      } catch (final NumberFormatException nfe) {          return defaultValue;      }    }"
+  },
+  {
+    "type": "method",
+    "name": "toByte",
+    "signature": "toByte(String)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "byte toByte(final String str) {        return toByte(str, (byte) 0);    }"
+  },
+  {
+    "type": "method",
+    "name": "toByte",
+    "signature": "toByte(String, byte)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "byte toByte(final String str, final byte defaultValue) {        if(str == null) {            return defaultValue;        }        try {            return Byte.parseByte(str);        } catch (final NumberFormatException nfe) {            return defaultValue;        }    }"
+  },
+  {
+    "type": "method",
+    "name": "toShort",
+    "signature": "toShort(String)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "short toShort(final String str) {        return toShort(str, (short) 0);    }"
+  },
+  {
+    "type": "method",
+    "name": "toShort",
+    "signature": "toShort(String, short)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "short toShort(final String str, final short defaultValue) {        if(str == null) {            return defaultValue;        }        try {            return Short.parseShort(str);        } catch (final NumberFormatException nfe) {            return defaultValue;        }    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(long)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "long min(final long[] array) {        // Validates input        validateArray(array);            // Finds and returns min        long min = array[0];        for (int i = 1; i < array.length; i++) {            if (array[i] < min) {                min = array[i];            }        }            return min;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(int)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "int min(final int[] array) {        // Validates input        validateArray(array);            // Finds and returns min        int min = array[0];        for (int j = 1; j < array.length; j++) {            if (array[j] < min) {                min = array[j];            }        }            return min;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(short)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "short min(final short[] array) {        // Validates input        validateArray(array);            // Finds and returns min        short min = array[0];        for (int i = 1; i < array.length; i++) {            if (array[i] < min) {                min = array[i];            }        }            return min;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(byte)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "byte min(final byte[] array) {        // Validates input        validateArray(array);            // Finds and returns min        byte min = array[0];        for (int i = 1; i < array.length; i++) {            if (array[i] < min) {                min = array[i];            }        }            return min;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(double)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "double min(final double[] array) {        // Validates input        validateArray(array);            // Finds and returns min        double min = array[0];        for (int i = 1; i < array.length; i++) {            if (Double.isNaN(array[i])) {                return Double.NaN;            }            if (array[i] < min) {                min = array[i];            }        }            return min;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(float)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "float min(final float[] array) {        // Validates input        validateArray(array);            // Finds and returns min        float min = array[0];        for (int i = 1; i < array.length; i++) {            if (Float.isNaN(array[i])) {                return Float.NaN;            }            if (array[i] < min) {                min = array[i];            }        }            return min;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(long)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "long max(final long[] array) {        // Validates input        validateArray(array);        // Finds and returns max        long max = array[0];        for (int j = 1; j < array.length; j++) {            if (array[j] > max) {                max = array[j];            }        }        return max;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(int)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "int max(final int[] array) {        // Validates input        validateArray(array);            // Finds and returns max        int max = array[0];        for (int j = 1; j < array.length; j++) {            if (array[j] > max) {                max = array[j];            }        }            return max;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(short)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "short max(final short[] array) {        // Validates input        validateArray(array);            // Finds and returns max        short max = array[0];        for (int i = 1; i < array.length; i++) {            if (array[i] > max) {                max = array[i];            }        }            return max;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(byte)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "byte max(final byte[] array) {        // Validates input        validateArray(array);            // Finds and returns max        byte max = array[0];        for (int i = 1; i < array.length; i++) {            if (array[i] > max) {                max = array[i];            }        }            return max;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(double)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "double max(final double[] array) {        // Validates input        validateArray(array);        // Finds and returns max        double max = array[0];        for (int j = 1; j < array.length; j++) {            if (Double.isNaN(array[j])) {                return Double.NaN;            }            if (array[j] > max) {                max = array[j];            }        }            return max;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(float)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "float max(final float[] array) {        // Validates input        validateArray(array);        // Finds and returns max        float max = array[0];        for (int j = 1; j < array.length; j++) {            if (Float.isNaN(array[j])) {                return Float.NaN;            }            if (array[j] > max) {                max = array[j];            }        }        return max;    }"
+  },
+  {
+    "type": "method",
+    "name": "validateArray",
+    "signature": "validateArray(Object)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "void validateArray(final Object array) {        if (array == null) {            throw new IllegalArgumentException(\"The Array must not be null\");        } else if (Array.getLength(array) == 0) {            throw new IllegalArgumentException(\"Array cannot be empty.\");        }    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(long, long, long)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "long min(long a, final long b, final long c) {        if (b < a) {            a = b;        }        if (c < a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(int, int, int)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "int min(int a, final int b, final int c) {        if (b < a) {            a = b;        }        if (c < a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(short, short, short)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "short min(short a, final short b, final short c) {        if (b < a) {            a = b;        }        if (c < a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(byte, byte, byte)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "byte min(byte a, final byte b, final byte c) {        if (b < a) {            a = b;        }        if (c < a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(double, double, double)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "double min(final double a, final double b, final double c) {        return Math.min(Math.min(a, b), c);    }"
+  },
+  {
+    "type": "method",
+    "name": "min",
+    "signature": "min(float, float, float)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "float min(final float a, final float b, final float c) {        return Math.min(Math.min(a, b), c);    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(long, long, long)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "long max(long a, final long b, final long c) {        if (b > a) {            a = b;        }        if (c > a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(int, int, int)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "int max(int a, final int b, final int c) {        if (b > a) {            a = b;        }        if (c > a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(short, short, short)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "short max(short a, final short b, final short c) {        if (b > a) {            a = b;        }        if (c > a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(byte, byte, byte)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "byte max(byte a, final byte b, final byte c) {        if (b > a) {            a = b;        }        if (c > a) {            a = c;        }        return a;    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(double, double, double)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "double max(final double a, final double b, final double c) {        return Math.max(Math.max(a, b), c);    }"
+  },
+  {
+    "type": "method",
+    "name": "max",
+    "signature": "max(float, float, float)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "float max(final float a, final float b, final float c) {        return Math.max(Math.max(a, b), c);    }"
+  },
+  {
+    "type": "method",
+    "name": "isNumber",
+    "signature": "isNumber(String)",
+    "score": 0.0,
+    "reasons": [],
+    "code": "boolean isNumber(final String str) {        if (StringUtils.isEmpty(str)) {            return false;        }        final char[] chars = str.toCharArray();        int sz = chars.length;        boolean hasExp = false;        boolean hasDecPoint = false;        boolean allowSigns = false;        boolean foundDigit = false;        // deal with any possible sign up front        final int start = (chars[0] == '-') ? 1 : 0;        if (sz > start + 1 && chars[start] == '0' && chars[start + 1] == 'x') {            int i = start + 2;            if (i == sz) {                return false; // str == \"0x\"            }            // checking hex (it can't be anything else)            for (; i < chars.length; i++) {                if ((chars[i] < '0' || chars[i] > '9')                    && (chars[i] < 'a' || chars[i] > 'f')                    && (chars[i] < 'A' || chars[i] > 'F')) {                    return false;                }            }            return true;        }        sz--; // don't want to loop to the last char, check it afterwords              // for type qualifiers        int i = start;        // loop to the next to last char or to the last char if we need another digit to        // make a valid number (e.g. chars[0..5] = \"1234E\")        while (i < sz || (i < sz + 1 && allowSigns && !foundDigit)) {            if (chars[i] >= '0' && chars[i] <= '9') {                foundDigit = true;                allowSigns = false;            } else if (chars[i] == '.') {                if (hasDecPoint || hasExp) {                    // two decimal points or dec in exponent                       return false;                }                hasDecPoint = true;            } else if (chars[i] == 'e' || chars[i] == 'E') {                // we've already taken care of hex.                if (hasExp) {                    // two E's                    return false;                }                if (!foundDigit) {                    return false;                }                hasExp = true;                allowSigns = true;            } else if (chars[i] == '+' || chars[i] == '-') {                if (!allowSigns) {                    return false;                }                allowSigns = false;                foundDigit = false; // we need a digit after the E            } else {                return false;            }            i++;        }        if (i < chars.length) {            if (chars[i] >= '0' && chars[i] <= '9') {                // no type qualifier, OK                return true;            }            if (chars[i] == 'e' || chars[i] == 'E') {                // can't have an E at the last byte                return false;            }            if (chars[i] == '.') {                if (hasDecPoint || hasExp) {                    // two decimal points or dec in exponent                    return false;                }                // single trailing decimal point after non-exponent is ok                return foundDigit;            }            if (!allowSigns                && (chars[i] == 'd'                    || chars[i] == 'D'                    || chars[i] == 'f'                    || chars[i] == 'F')) {                return foundDigit;            }            if (chars[i] == 'l'                || chars[i] == 'L') {                // not allowing L with an exponent or decimal point                return foundDigit && !hasExp && !hasDecPoint;            }            // last character is illegal            return false;        }        // allowSigns is true iff the val ends in 'E'        // found digit it to make sure weird stuff like '.' and '1E-' doesn't pass        return !allowSigns && foundDigit;    }"
+  }
+]

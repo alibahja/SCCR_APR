@@ -1,0 +1,162 @@
+{
+  "fields": [
+    {
+      "name": "stepHandlers",
+      "type": "Collection",
+      "code": "Collection stepHandlers;"
+    },
+    {
+      "name": "stepStart",
+      "type": "double",
+      "code": "double stepStart;"
+    },
+    {
+      "name": "stepSize",
+      "type": "double",
+      "code": "double stepSize;"
+    },
+    {
+      "name": "isLastStep",
+      "type": "boolean",
+      "code": "boolean isLastStep;"
+    },
+    {
+      "name": "resetOccurred",
+      "type": "boolean",
+      "code": "boolean resetOccurred;"
+    },
+    {
+      "name": "eventsStates",
+      "type": "Collection",
+      "code": "Collection eventsStates;"
+    },
+    {
+      "name": "statesInitialized",
+      "type": "boolean",
+      "code": "boolean statesInitialized;"
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "code": "String name;"
+    },
+    {
+      "name": "evaluations",
+      "type": "Incrementor",
+      "code": "Incrementor evaluations;"
+    },
+    {
+      "name": "expandable",
+      "type": "ExpandableStatefulODE",
+      "code": "ExpandableStatefulODE expandable;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "getName",
+      "signature": "getName()",
+      "code": "    public String getName() {\n        return name;\n    }"
+    },
+    {
+      "name": "addStepHandler",
+      "signature": "addStepHandler(StepHandler handler)",
+      "code": "    public void addStepHandler(final StepHandler handler) {\n        stepHandlers.add(handler);\n    }"
+    },
+    {
+      "name": "getStepHandlers",
+      "signature": "getStepHandlers()",
+      "code": "    public Collection<StepHandler> getStepHandlers() {\n        return Collections.unmodifiableCollection(stepHandlers);\n    }"
+    },
+    {
+      "name": "clearStepHandlers",
+      "signature": "clearStepHandlers()",
+      "code": "    public void clearStepHandlers() {\n        stepHandlers.clear();\n    }"
+    },
+    {
+      "name": "addEventHandler",
+      "signature": "addEventHandler(EventHandler handler, double maxCheckInterval, double convergence, int maxIterationCount)",
+      "code": "    public void addEventHandler(final EventHandler handler,\n                                final double maxCheckInterval,\n                                final double convergence,\n                                final int maxIterationCount) {\n        addEventHandler(handler, maxCheckInterval, convergence,\n                        maxIterationCount,\n                        new BracketingNthOrderBrentSolver(convergence, 5));\n    }"
+    },
+    {
+      "name": "addEventHandler",
+      "signature": "addEventHandler(EventHandler handler, double maxCheckInterval, double convergence, int maxIterationCount, UnivariateSolver solver)",
+      "code": "    public void addEventHandler(final EventHandler handler,\n                                final double maxCheckInterval,\n                                final double convergence,\n                                final int maxIterationCount,\n                                final UnivariateSolver solver) {\n        eventsStates.add(new EventState(handler, maxCheckInterval, convergence,\n                                        maxIterationCount, solver));\n    }"
+    },
+    {
+      "name": "getEventHandlers",
+      "signature": "getEventHandlers()",
+      "code": "    public Collection<EventHandler> getEventHandlers() {\n        final List<EventHandler> list = new ArrayList<EventHandler>();\n        for (EventState state : eventsStates) {\n            list.add(state.getEventHandler());\n        }\n        return Collections.unmodifiableCollection(list);\n    }"
+    },
+    {
+      "name": "clearEventHandlers",
+      "signature": "clearEventHandlers()",
+      "code": "    public void clearEventHandlers() {\n        eventsStates.clear();\n    }"
+    },
+    {
+      "name": "getCurrentStepStart",
+      "signature": "getCurrentStepStart()",
+      "code": "    public double getCurrentStepStart() {\n        return stepStart;\n    }"
+    },
+    {
+      "name": "getCurrentSignedStepsize",
+      "signature": "getCurrentSignedStepsize()",
+      "code": "    public double getCurrentSignedStepsize() {\n        return stepSize;\n    }"
+    },
+    {
+      "name": "setMaxEvaluations",
+      "signature": "setMaxEvaluations(int maxEvaluations)",
+      "code": "    public void setMaxEvaluations(int maxEvaluations) {\n        evaluations.setMaximalCount((maxEvaluations < 0) ? Integer.MAX_VALUE : maxEvaluations);\n    }"
+    },
+    {
+      "name": "getMaxEvaluations",
+      "signature": "getMaxEvaluations()",
+      "code": "    public int getMaxEvaluations() {\n        return evaluations.getMaximalCount();\n    }"
+    },
+    {
+      "name": "getEvaluations",
+      "signature": "getEvaluations()",
+      "code": "    public int getEvaluations() {\n        return evaluations.getCount();\n    }"
+    },
+    {
+      "name": "initIntegration",
+      "signature": "initIntegration(double t0, double y0, double t)",
+      "code": "    protected void initIntegration(final double t0, final double[] y0, final double t) {\n\n        evaluations.resetCount();\n\n        for (final EventState state : eventsStates) {\n            state.getEventHandler().init(t0, y0, t);\n        }\n\n        for (StepHandler handler : stepHandlers) {\n            handler.init(t0, y0, t);\n        }\n\n        setStateInitialized(false);\n\n    }"
+    },
+    {
+      "name": "setEquations",
+      "signature": "setEquations(ExpandableStatefulODE equations)",
+      "code": "    protected void setEquations(final ExpandableStatefulODE equations) {\n        this.expandable = equations;\n    }"
+    },
+    {
+      "name": "integrate",
+      "signature": "integrate(FirstOrderDifferentialEquations equations, double t0, double y0, double t, double y)",
+      "code": "    public double integrate(final FirstOrderDifferentialEquations equations,\n                            final double t0, final double[] y0, final double t, final double[] y)\n        throws DimensionMismatchException, NumberIsTooSmallException,\n               MaxCountExceededException, NoBracketingException {\n\n        if (y0.length != equations.getDimension()) {\n            throw new DimensionMismatchException(y0.length, equations.getDimension());\n        }\n        if (y.length != equations.getDimension()) {\n            throw new DimensionMismatchException(y.length, equations.getDimension());\n        }\n\n        // prepare expandable stateful equations\n        final ExpandableStatefulODE expandableODE = new ExpandableStatefulODE(equations);\n        expandableODE.setTime(t0);\n        expandableODE.setPrimaryState(y0);\n\n        // perform integration\n        integrate(expandableODE, t);\n\n        // extract results back from the stateful equations\n        System.arraycopy(expandableODE.getPrimaryState(), 0, y, 0, y.length);\n        return expandableODE.getTime();\n\n    }"
+    },
+    {
+      "name": "integrate",
+      "signature": "integrate(ExpandableStatefulODE equations, double t)",
+      "code": "    public abstract void integrate(ExpandableStatefulODE equations, double t)\n        throws NumberIsTooSmallException, DimensionMismatchException,\n               MaxCountExceededException, NoBracketingException;\n\n    /** Compute the derivatives and check the number of evaluations.\n     * @param t current value of the independent <I>time</I> variable\n     * @param y array containing the current value of the state vector\n     * @param yDot placeholder array where to put the time derivative of the state vector\n     * @exception MaxCountExceededException if the number of functions evaluations is exceeded\n     * @exception DimensionMismatchException if arrays dimensions do not match equations settings\n     */\n    public void computeDerivatives(final double t, final double[] y, final double[] yDot)\n        throws MaxCountExceededException, DimensionMismatchException {\n        evaluations.incrementCount();\n        expandable.computeDerivatives(t, y, yDot);\n    }"
+    },
+    {
+      "name": "computeDerivatives",
+      "signature": "computeDerivatives(double t, double y, double yDot)",
+      "code": "    public void computeDerivatives(final double t, final double[] y, final double[] yDot)\n        throws MaxCountExceededException, DimensionMismatchException {\n        evaluations.incrementCount();\n        expandable.computeDerivatives(t, y, yDot);\n    }"
+    },
+    {
+      "name": "setStateInitialized",
+      "signature": "setStateInitialized(boolean stateInitialized)",
+      "code": "    protected void setStateInitialized(final boolean stateInitialized) {\n        this.statesInitialized = stateInitialized;\n    }"
+    },
+    {
+      "name": "acceptStep",
+      "signature": "acceptStep(AbstractStepInterpolator interpolator, double y, double yDot, double tEnd)",
+      "code": "    protected double acceptStep(final AbstractStepInterpolator interpolator,\n                                final double[] y, final double[] yDot, final double tEnd)\n        throws MaxCountExceededException, DimensionMismatchException, NoBracketingException {\n\n            double previousT = interpolator.getGlobalPreviousTime();\n            final double currentT = interpolator.getGlobalCurrentTime();\n\n            // initialize the events states if needed\n            if (! statesInitialized) {\n                for (EventState state : eventsStates) {\n                    state.reinitializeBegin(interpolator);\n                }\n                statesInitialized = true;\n            }\n\n            // search for next events that may occur during the step\n            final int orderingSign = interpolator.isForward() ? +1 : -1;\n            SortedSet<EventState> occuringEvents = new TreeSet<EventState>(new Comparator<EventState>() {\n\n                /** {@inheritDoc} */\n                public int compare(EventState es0, EventState es1) {\n                    return orderingSign * Double.compare(es0.getEventTime(), es1.getEventTime());\n                }\n\n            });\n\n            for (final EventState state : eventsStates) {\n                if (state.evaluateStep(interpolator)) {\n                    // the event occurs during the current step\n                    occuringEvents.add(state);\n                }\n            }\n\n            while (!occuringEvents.isEmpty()) {\n\n                // handle the chronologically first event\n                final Iterator<EventState> iterator = occuringEvents.iterator();\n                final EventState currentEvent = iterator.next();\n                iterator.remove();\n\n                // restrict the interpolator to the first part of the step, up to the event\n                final double eventT = currentEvent.getEventTime();\n                interpolator.setSoftPreviousTime(previousT);\n                interpolator.setSoftCurrentTime(eventT);\n\n                // get state at event time\n                interpolator.setInterpolatedTime(eventT);\n                final double[] eventY = interpolator.getInterpolatedState().clone();\n\n                // advance all event states to current time\n                currentEvent.stepAccepted(eventT, eventY);\n                isLastStep = currentEvent.stop();\n\n                // handle the first part of the step, up to the event\n                for (final StepHandler handler : stepHandlers) {\n                    handler.handleStep(interpolator, isLastStep);\n                }\n\n                if (isLastStep) {\n                    // the event asked to stop integration\n                    System.arraycopy(eventY, 0, y, 0, y.length);\n                    for (final EventState remaining : occuringEvents) {\n                        remaining.stepAccepted(eventT, eventY);\n                    }\n                    return eventT;\n                }\n\n                boolean needReset = currentEvent.reset(eventT, eventY);\n                if (needReset) {\n                    // some event handler has triggered changes that\n                    // invalidate the derivatives, we need to recompute them\n                    System.arraycopy(eventY, 0, y, 0, y.length);\n                    computeDerivatives(eventT, y, yDot);\n                    resetOccurred = true;\n                    for (final EventState remaining : occuringEvents) {\n                        remaining.stepAccepted(eventT, eventY);\n                    }\n                    return eventT;\n                }\n\n                // prepare handling of the remaining part of the step\n                previousT = eventT;\n                interpolator.setSoftPreviousTime(eventT);\n                interpolator.setSoftCurrentTime(currentT);\n\n                // check if the same event occurs again in the remaining part of the step\n                if (currentEvent.evaluateStep(interpolator)) {\n                    // the event occurs during the current step\n                    occuringEvents.add(currentEvent);\n                }\n\n            }\n\n            // last part of the step, after the last event\n            interpolator.setInterpolatedTime(currentT);\n            final double[] currentY = interpolator.getInterpolatedState();\n            for (final EventState state : eventsStates) {\n                state.stepAccepted(currentT, currentY);\n                isLastStep = isLastStep || state.stop();\n            }\n            isLastStep = isLastStep || Precision.equals(currentT, tEnd, 1);\n\n            // handle the remaining part of the step, after all events if any\n            for (StepHandler handler : stepHandlers) {\n                handler.handleStep(interpolator, isLastStep);\n            }\n\n            return currentT;\n\n    }"
+    },
+    {
+      "name": "sanityChecks",
+      "signature": "sanityChecks(ExpandableStatefulODE equations, double t)",
+      "code": "    protected void sanityChecks(final ExpandableStatefulODE equations, final double t)\n        throws NumberIsTooSmallException, DimensionMismatchException {\n\n        final double threshold = 1000 * FastMath.ulp(FastMath.max(FastMath.abs(equations.getTime()),\n                                                                  FastMath.abs(t)));\n        final double dt = FastMath.abs(equations.getTime() - t);\n        if (dt <= threshold) {\n            throw new NumberIsTooSmallException(LocalizedFormats.TOO_SMALL_INTEGRATION_INTERVAL,\n                                                dt, threshold, false);\n        }\n\n    }"
+    }
+  ]
+}

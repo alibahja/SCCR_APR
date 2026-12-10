@@ -1,0 +1,92 @@
+{
+  "fields": [
+    {
+      "name": "direction",
+      "type": "Vector3D",
+      "code": "Vector3D direction;"
+    },
+    {
+      "name": "zero",
+      "type": "Vector3D",
+      "code": "Vector3D zero;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "reset",
+      "signature": "reset(Vector3D p1, Vector3D p2)",
+      "code": "    public void reset(final Vector3D p1, final Vector3D p2) throws MathIllegalArgumentException {\n        final Vector3D delta = p2.subtract(p1);\n        final double norm2 = delta.getNormSq();\n        if (norm2 == 0.0) {\n            throw new MathIllegalArgumentException(LocalizedFormats.ZERO_NORM);\n        }\n        this.direction = new Vector3D(1.0 / FastMath.sqrt(norm2), delta);\n        zero = new Vector3D(1.0, p1, -p1.dotProduct(delta) / norm2, delta);\n    }"
+    },
+    {
+      "name": "revert",
+      "signature": "revert()",
+      "code": "    public Line revert() {\n        final Line reverted = new Line(zero, zero.subtract(direction));\n        return reverted;\n    }"
+    },
+    {
+      "name": "getDirection",
+      "signature": "getDirection()",
+      "code": "    public Vector3D getDirection() {\n        return direction;\n    }"
+    },
+    {
+      "name": "getOrigin",
+      "signature": "getOrigin()",
+      "code": "    public Vector3D getOrigin() {\n        return zero;\n    }"
+    },
+    {
+      "name": "getAbscissa",
+      "signature": "getAbscissa(Vector3D point)",
+      "code": "    public double getAbscissa(final Vector3D point) {\n        return point.subtract(zero).dotProduct(direction);\n    }"
+    },
+    {
+      "name": "pointAt",
+      "signature": "pointAt(double abscissa)",
+      "code": "    public Vector3D pointAt(final double abscissa) {\n        return new Vector3D(1.0, zero, abscissa, direction);\n    }"
+    },
+    {
+      "name": "toSubSpace",
+      "signature": "toSubSpace(Vector point)",
+      "code": "    public Vector1D toSubSpace(final Vector<Euclidean3D> point) {\n        return new Vector1D(getAbscissa((Vector3D) point));\n    }"
+    },
+    {
+      "name": "toSpace",
+      "signature": "toSpace(Vector point)",
+      "code": "    public Vector3D toSpace(final Vector<Euclidean1D> point) {\n        return pointAt(((Vector1D) point).getX());\n    }"
+    },
+    {
+      "name": "isSimilarTo",
+      "signature": "isSimilarTo(Line line)",
+      "code": "    public boolean isSimilarTo(final Line line) {\n        final double angle = Vector3D.angle(direction, line.direction);\n        return ((angle < 1.0e-10) || (angle > (FastMath.PI - 1.0e-10))) && contains(line.zero);\n    }"
+    },
+    {
+      "name": "contains",
+      "signature": "contains(Vector3D p)",
+      "code": "    public boolean contains(final Vector3D p) {\n        return distance(p) < 1.0e-10;\n    }"
+    },
+    {
+      "name": "distance",
+      "signature": "distance(Vector3D p)",
+      "code": "    public double distance(final Vector3D p) {\n        final Vector3D d = p.subtract(zero);\n        final Vector3D n = new Vector3D(1.0, d, -d.dotProduct(direction), direction);\n        return n.getNorm();\n    }"
+    },
+    {
+      "name": "distance",
+      "signature": "distance(Line line)",
+      "code": "    public double distance(final Line line) {\n\n        final Vector3D normal = Vector3D.crossProduct(direction, line.direction);\n        final double n = normal.getNorm();\n        if (n < Precision.SAFE_MIN) {\n            // lines are parallel\n            return distance(line.zero);\n        }\n\n        // signed separation of the two parallel planes that contains the lines\n        final double offset = line.zero.subtract(zero).dotProduct(normal) / n;\n\n        return FastMath.abs(offset);\n\n    }"
+    },
+    {
+      "name": "closestPoint",
+      "signature": "closestPoint(Line line)",
+      "code": "    public Vector3D closestPoint(final Line line) {\n\n        final double cos = direction.dotProduct(line.direction);\n        final double n = 1 - cos * cos;\n        if (n < Precision.EPSILON) {\n            // the lines are parallel\n            return zero;\n        }\n\n        final Vector3D delta0 = line.zero.subtract(zero);\n        final double a        = delta0.dotProduct(direction);\n        final double b        = delta0.dotProduct(line.direction);\n\n        return new Vector3D(1, zero, (a - b * cos) / n, direction);\n\n    }"
+    },
+    {
+      "name": "intersection",
+      "signature": "intersection(Line line)",
+      "code": "    public Vector3D intersection(final Line line) {\n        final Vector3D closest = closestPoint(line);\n        return line.contains(closest) ? closest : null;\n    }"
+    },
+    {
+      "name": "wholeLine",
+      "signature": "wholeLine()",
+      "code": "    public SubLine wholeLine() {\n        return new SubLine(this, new IntervalsSet());\n    }"
+    }
+  ]
+}

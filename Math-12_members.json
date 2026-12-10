@@ -1,0 +1,77 @@
+{
+  "fields": [
+    {
+      "name": "nextGaussian",
+      "type": "double",
+      "code": "double nextGaussian;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "setSeed",
+      "signature": "setSeed(int seed)",
+      "code": "    public abstract void setSeed(int seed);\n\n    /** {@inheritDoc} */"
+    },
+    {
+      "name": "setSeed",
+      "signature": "setSeed(int seed)",
+      "code": "    public abstract void setSeed(int[] seed);\n\n    /** {@inheritDoc} */"
+    },
+    {
+      "name": "setSeed",
+      "signature": "setSeed(long seed)",
+      "code": "    public abstract void setSeed(long seed);\n\n    /** Generate next pseudorandom number.\n     * <p>This method is the core generation algorithm. It is used by all the\n     * public generation methods for the various primitive types {@link\n     * #nextBoolean()}, {@link #nextBytes(byte[])}, {@link #nextDouble()},"
+    },
+    {
+      "name": "next",
+      "signature": "next(int bits)",
+      "code": "    protected abstract int next(int bits);\n\n    /** {@inheritDoc} */"
+    },
+    {
+      "name": "nextBoolean",
+      "signature": "nextBoolean()",
+      "code": "    public boolean nextBoolean() {\n        return next(1) != 0;\n    }"
+    },
+    {
+      "name": "nextBytes",
+      "signature": "nextBytes(byte bytes)",
+      "code": "    public void nextBytes(byte[] bytes) {\n        int i = 0;\n        final int iEnd = bytes.length - 3;\n        while (i < iEnd) {\n            final int random = next(32);\n            bytes[i]     = (byte) (random & 0xff);\n            bytes[i + 1] = (byte) ((random >>  8) & 0xff);\n            bytes[i + 2] = (byte) ((random >> 16) & 0xff);\n            bytes[i + 3] = (byte) ((random >> 24) & 0xff);\n            i += 4;\n        }\n        int random = next(32);\n        while (i < bytes.length) {\n            bytes[i++] = (byte) (random & 0xff);\n            random     = random >> 8;\n        }\n    }"
+    },
+    {
+      "name": "nextDouble",
+      "signature": "nextDouble()",
+      "code": "    public double nextDouble() {\n        final long high = ((long) next(26)) << 26;\n        final int  low  = next(26);\n        return (high | low) * 0x1.0p-52d;\n    }"
+    },
+    {
+      "name": "nextFloat",
+      "signature": "nextFloat()",
+      "code": "    public float nextFloat() {\n        return next(23) * 0x1.0p-23f;\n    }"
+    },
+    {
+      "name": "nextGaussian",
+      "signature": "nextGaussian()",
+      "code": "    public double nextGaussian() {\n\n        final double random;\n        if (Double.isNaN(nextGaussian)) {\n            // generate a new pair of gaussian numbers\n            final double x = nextDouble();\n            final double y = nextDouble();\n            final double alpha = 2 * FastMath.PI * x;\n            final double r      = FastMath.sqrt(-2 * FastMath.log(y));\n            random       = r * FastMath.cos(alpha);\n            nextGaussian = r * FastMath.sin(alpha);\n        } else {\n            // use the second element of the pair already generated\n            random = nextGaussian;\n            nextGaussian = Double.NaN;\n        }\n\n        return random;\n\n    }"
+    },
+    {
+      "name": "nextInt",
+      "signature": "nextInt()",
+      "code": "    public int nextInt() {\n        return next(32);\n    }"
+    },
+    {
+      "name": "nextInt",
+      "signature": "nextInt(int n)",
+      "code": "    public int nextInt(int n) throws IllegalArgumentException {\n        if (n > 0) {\n            if ((n & -n) == n) {\n                return (int) ((n * (long) next(31)) >> 31);\n            }\n            int bits;\n            int val;\n            do {\n                bits = next(31);\n                val = bits % n;\n            } while (bits - val + (n - 1) < 0);\n            return val;\n        }\n        throw new NotStrictlyPositiveException(n);\n    }"
+    },
+    {
+      "name": "nextLong",
+      "signature": "nextLong()",
+      "code": "    public long nextLong() {\n        final long high  = ((long) next(32)) << 32;\n        final long  low  = ((long) next(32)) & 0xffffffffL;\n        return high | low;\n    }"
+    },
+    {
+      "name": "clear",
+      "signature": "clear()",
+      "code": "    public void clear() {\n        nextGaussian = Double.NaN;\n    }"
+    }
+  ]
+}

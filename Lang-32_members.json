@@ -1,0 +1,192 @@
+{
+  "fields": [
+    {
+      "name": "REGISTRY",
+      "type": "ThreadLocal",
+      "code": "ThreadLocal REGISTRY;"
+    },
+    {
+      "name": "iConstant",
+      "type": "int",
+      "code": "int iConstant;"
+    },
+    {
+      "name": "iTotal",
+      "type": "int",
+      "code": "int iTotal;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "getRegistry",
+      "signature": "getRegistry()",
+      "code": "    static Set<IDKey> getRegistry() {\n        return REGISTRY.get();\n    }"
+    },
+    {
+      "name": "isRegistered",
+      "signature": "isRegistered(Object value)",
+      "code": "    static boolean isRegistered(Object value) {\n        return getRegistry().contains(new IDKey(value));\n    }"
+    },
+    {
+      "name": "reflectionAppend",
+      "signature": "reflectionAppend(Object object, Class clazz, HashCodeBuilder builder, boolean useTransients, String excludeFields)",
+      "code": "    private static void reflectionAppend(Object object, Class<?> clazz, HashCodeBuilder builder, boolean useTransients,\n            String[] excludeFields) {\n        if (isRegistered(object)) {\n            return;\n        }\n        try {\n            register(object);\n            Field[] fields = clazz.getDeclaredFields();\n            AccessibleObject.setAccessible(fields, true);\n            for (Field field : fields) {\n                if (!ArrayUtils.contains(excludeFields, field.getName())\n                    && (field.getName().indexOf('$') == -1)\n                    && (useTransients || !Modifier.isTransient(field.getModifiers()))\n                    && (!Modifier.isStatic(field.getModifiers()))) {\n                    try {\n                        Object fieldValue = field.get(object);\n                        builder.append(fieldValue);\n                    } catch (IllegalAccessException e) {\n                        // this can't happen. Would get a Security exception instead\n                        // throw a runtime exception in case the impossible happens.\n                        throw new InternalError(\"Unexpected IllegalAccessException\");\n                    }\n                }\n            }\n        } finally {\n            unregister(object);\n        }\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, Object object)",
+      "code": "    public static int reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, Object object) {\n        return reflectionHashCode(initialNonZeroOddNumber, multiplierNonZeroOddNumber, object, false, null, null);\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, Object object, boolean testTransients)",
+      "code": "    public static int reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, Object object,\n            boolean testTransients) {\n        return reflectionHashCode(initialNonZeroOddNumber, multiplierNonZeroOddNumber, object, testTransients, null,\n                null);\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, T object, boolean testTransients, Class reflectUpToClass)",
+      "code": "    public static <T> int reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, T object,\n            boolean testTransients, Class<? super T> reflectUpToClass) {\n        return reflectionHashCode(initialNonZeroOddNumber, multiplierNonZeroOddNumber, object, testTransients,\n                reflectUpToClass, null);\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, T object, boolean testTransients, Class reflectUpToClass, String excludeFields)",
+      "code": "    public static <T> int reflectionHashCode(int initialNonZeroOddNumber, int multiplierNonZeroOddNumber, T object,\n            boolean testTransients, Class<? super T> reflectUpToClass, String[] excludeFields) {\n\n        if (object == null) {\n            throw new IllegalArgumentException(\"The object to build a hash code for must not be null\");\n        }\n        HashCodeBuilder builder = new HashCodeBuilder(initialNonZeroOddNumber, multiplierNonZeroOddNumber);\n        Class<?> clazz = object.getClass();\n        reflectionAppend(object, clazz, builder, testTransients, excludeFields);\n        while (clazz.getSuperclass() != null && clazz != reflectUpToClass) {\n            clazz = clazz.getSuperclass();\n            reflectionAppend(object, clazz, builder, testTransients, excludeFields);\n        }\n        return builder.toHashCode();\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(Object object)",
+      "code": "    public static int reflectionHashCode(Object object) {\n        return reflectionHashCode(17, 37, object, false, null, null);\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(Object object, boolean testTransients)",
+      "code": "    public static int reflectionHashCode(Object object, boolean testTransients) {\n        return reflectionHashCode(17, 37, object, testTransients, null, null);\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(Object object, Collection excludeFields)",
+      "code": "    public static int reflectionHashCode(Object object, Collection<String> excludeFields) {\n        return reflectionHashCode(object, ReflectionToStringBuilder.toNoNullStringArray(excludeFields));\n    }"
+    },
+    {
+      "name": "reflectionHashCode",
+      "signature": "reflectionHashCode(Object object, String excludeFields)",
+      "code": "    public static int reflectionHashCode(Object object, String[] excludeFields) {\n        return reflectionHashCode(17, 37, object, false, null, excludeFields);\n    }"
+    },
+    {
+      "name": "register",
+      "signature": "register(Object value)",
+      "code": "    static void register(Object value) {\n        getRegistry().add(new IDKey(value));\n    }"
+    },
+    {
+      "name": "unregister",
+      "signature": "unregister(Object value)",
+      "code": "    static void unregister(Object value) {\n        getRegistry().remove(new IDKey(value));\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(boolean value)",
+      "code": "    public HashCodeBuilder append(boolean value) {\n        iTotal = iTotal * iConstant + (value ? 0 : 1);\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(boolean array)",
+      "code": "    public HashCodeBuilder append(boolean[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(byte value)",
+      "code": "    public HashCodeBuilder append(byte value) {\n        iTotal = iTotal * iConstant + value;\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(byte array)",
+      "code": "    public HashCodeBuilder append(byte[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(char value)",
+      "code": "    public HashCodeBuilder append(char value) {\n        iTotal = iTotal * iConstant + value;\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(char array)",
+      "code": "    public HashCodeBuilder append(char[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(double value)",
+      "code": "    public HashCodeBuilder append(double value) {\n        return append(Double.doubleToLongBits(value));\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(double array)",
+      "code": "    public HashCodeBuilder append(double[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(float value)",
+      "code": "    public HashCodeBuilder append(float value) {\n        iTotal = iTotal * iConstant + Float.floatToIntBits(value);\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(float array)",
+      "code": "    public HashCodeBuilder append(float[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(int value)",
+      "code": "    public HashCodeBuilder append(int value) {\n        iTotal = iTotal * iConstant + value;\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(int array)",
+      "code": "    public HashCodeBuilder append(int[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(long value)",
+      "code": "    public HashCodeBuilder append(long value) {\n        iTotal = iTotal * iConstant + ((int) (value ^ (value >> 32)));\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(long array)",
+      "code": "    public HashCodeBuilder append(long[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(Object object)",
+      "code": "    public HashCodeBuilder append(Object object) {\n        if (object == null) {\n            iTotal = iTotal * iConstant;\n\n        } else {\n            if(object.getClass().isArray()) {\n                // 'Switch' on type of array, to dispatch to the correct handler\n                // This handles multi dimensional arrays\n                if (object instanceof long[]) {\n                    append((long[]) object);\n                } else if (object instanceof int[]) {\n                    append((int[]) object);\n                } else if (object instanceof short[]) {\n                    append((short[]) object);\n                } else if (object instanceof char[]) {\n                    append((char[]) object);\n                } else if (object instanceof byte[]) {\n                    append((byte[]) object);\n                } else if (object instanceof double[]) {\n                    append((double[]) object);\n                } else if (object instanceof float[]) {\n                    append((float[]) object);\n                } else if (object instanceof boolean[]) {\n                    append((boolean[]) object);\n                } else {\n                    // Not an array of primitives\n                    append((Object[]) object);\n                }\n            } else {\n                iTotal = iTotal * iConstant + object.hashCode();\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(Object array)",
+      "code": "    public HashCodeBuilder append(Object[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(short value)",
+      "code": "    public HashCodeBuilder append(short value) {\n        iTotal = iTotal * iConstant + value;\n        return this;\n    }"
+    },
+    {
+      "name": "append",
+      "signature": "append(short array)",
+      "code": "    public HashCodeBuilder append(short[] array) {\n        if (array == null) {\n            iTotal = iTotal * iConstant;\n        } else {\n            for (int i = 0; i < array.length; i++) {\n                append(array[i]);\n            }\n        }\n        return this;\n    }"
+    },
+    {
+      "name": "appendSuper",
+      "signature": "appendSuper(int superHashCode)",
+      "code": "    public HashCodeBuilder appendSuper(int superHashCode) {\n        iTotal = iTotal * iConstant + superHashCode;\n        return this;\n    }"
+    },
+    {
+      "name": "toHashCode",
+      "signature": "toHashCode()",
+      "code": "    public int toHashCode() {\n        return iTotal;\n    }"
+    },
+    {
+      "name": "hashCode",
+      "signature": "hashCode()",
+      "code": "    public int hashCode() {\n        return toHashCode();\n    }"
+    }
+  ]
+}

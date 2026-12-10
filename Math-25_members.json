@@ -1,0 +1,16 @@
+{
+  "fields": [],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "fit",
+      "signature": "fit(double initialGuess)",
+      "code": "    public double[] fit(double[] initialGuess) {\n        return fit(new HarmonicOscillator.Parametric(), initialGuess);\n    }"
+    },
+    {
+      "name": "fit",
+      "signature": "fit()",
+      "code": "    public double[] fit() {\n        return fit((new ParameterGuesser(getObservations())).guess());\n    }"
+    }
+  ]
+}

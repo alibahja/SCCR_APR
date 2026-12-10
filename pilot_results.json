@@ -1,0 +1,507 @@
+[
+  {
+    "bug_id": "Lang-1",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-1",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-1",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-1",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-3",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-3",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-3",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-3",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-4",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-4",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-4",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-4",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-5",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-5",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-5",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-5",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-6",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-6",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-6",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-6",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-7",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-7",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-7",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-7",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-8",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-8",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-8",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-8",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-9",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-9",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-9",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-9",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-10",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-10",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-10",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-10",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-11",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-11",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-11",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-11",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-12",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-12",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-12",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-12",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-13",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-13",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-13",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-13",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-14",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-14",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-14",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-14",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-15",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-15",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-15",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-15",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-16",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-16",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-16",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-16",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-17",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-17",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-17",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-17",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-19",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-19",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-19",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-19",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-20",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-20",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-20",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-20",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-21",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-21",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-21",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-21",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-22",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-22",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-22",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-22",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-23",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-23",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-23",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-23",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-24",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-24",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-24",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-24",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-26",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-26",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-26",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-26",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-27",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-27",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-27",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Lang-27",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-28",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-28",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-28",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-28",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Lang-29",
+    "condition": "method_only",
+    "plausible": true
+  }
+]

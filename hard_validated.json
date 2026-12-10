@@ -1,0 +1,602 @@
+[
+  {
+    "bug_id": "Math-2",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-2",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-2",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-2",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-3",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-3",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-3",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-3",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-5",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-5",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-5",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-5",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-7",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-7",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-7",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-7",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-8",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-8",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-8",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-8",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-9",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-9",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-9",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-9",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-10",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-10",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-10",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-10",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-11",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-11",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-11",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-11",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-12",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-12",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-12",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-12",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-13",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-13",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-13",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-13",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-15",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-15",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-15",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-15",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-16",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-16",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-16",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-16",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-17",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-17",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-17",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-17",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-18",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-18",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-18",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-18",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-19",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-19",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-19",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-19",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-20",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-20",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-20",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-20",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-21",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-21",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-21",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-21",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-23",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-23",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-23",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-23",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-24",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-24",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-24",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-24",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-25",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-25",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-25",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-25",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-26",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-26",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-26",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-26",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-27",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-27",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-27",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-27",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-28",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-28",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-28",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-28",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-29",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-29",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-29",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-29",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-30",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-30",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-30",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-30",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-31",
+    "condition": "method_only",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-31",
+    "condition": "sccr",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-31",
+    "condition": "whole",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-31",
+    "condition": "random",
+    "plausible": false
+  },
+  {
+    "bug_id": "Math-32",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-32",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-32",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-32",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-33",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-33",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-33",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-33",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-34",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-34",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-34",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-34",
+    "condition": "random",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-35",
+    "condition": "method_only",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-35",
+    "condition": "sccr",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-35",
+    "condition": "whole",
+    "plausible": true
+  },
+  {
+    "bug_id": "Math-35",
+    "condition": "random",
+    "plausible": true
+  }
+]

@@ -1,0 +1,507 @@
+{
+  "fields": [
+    {
+      "name": "JAVA_VERSION_TRIM_SIZE",
+      "type": "int",
+      "code": "int JAVA_VERSION_TRIM_SIZE;"
+    },
+    {
+      "name": "OS_NAME_WINDOWS_PREFIX",
+      "type": "String",
+      "code": "String OS_NAME_WINDOWS_PREFIX;"
+    },
+    {
+      "name": "USER_HOME_KEY",
+      "type": "String",
+      "code": "String USER_HOME_KEY;"
+    },
+    {
+      "name": "USER_DIR_KEY",
+      "type": "String",
+      "code": "String USER_DIR_KEY;"
+    },
+    {
+      "name": "JAVA_IO_TMPDIR_KEY",
+      "type": "String",
+      "code": "String JAVA_IO_TMPDIR_KEY;"
+    },
+    {
+      "name": "JAVA_HOME_KEY",
+      "type": "String",
+      "code": "String JAVA_HOME_KEY;"
+    },
+    {
+      "name": "AWT_TOOLKIT",
+      "type": "String",
+      "code": "String AWT_TOOLKIT;"
+    },
+    {
+      "name": "FILE_ENCODING",
+      "type": "String",
+      "code": "String FILE_ENCODING;"
+    },
+    {
+      "name": "FILE_SEPARATOR",
+      "type": "String",
+      "code": "String FILE_SEPARATOR;"
+    },
+    {
+      "name": "JAVA_AWT_FONTS",
+      "type": "String",
+      "code": "String JAVA_AWT_FONTS;"
+    },
+    {
+      "name": "JAVA_AWT_GRAPHICSENV",
+      "type": "String",
+      "code": "String JAVA_AWT_GRAPHICSENV;"
+    },
+    {
+      "name": "JAVA_AWT_HEADLESS",
+      "type": "String",
+      "code": "String JAVA_AWT_HEADLESS;"
+    },
+    {
+      "name": "JAVA_AWT_PRINTERJOB",
+      "type": "String",
+      "code": "String JAVA_AWT_PRINTERJOB;"
+    },
+    {
+      "name": "JAVA_CLASS_PATH",
+      "type": "String",
+      "code": "String JAVA_CLASS_PATH;"
+    },
+    {
+      "name": "JAVA_CLASS_VERSION",
+      "type": "String",
+      "code": "String JAVA_CLASS_VERSION;"
+    },
+    {
+      "name": "JAVA_COMPILER",
+      "type": "String",
+      "code": "String JAVA_COMPILER;"
+    },
+    {
+      "name": "JAVA_ENDORSED_DIRS",
+      "type": "String",
+      "code": "String JAVA_ENDORSED_DIRS;"
+    },
+    {
+      "name": "JAVA_EXT_DIRS",
+      "type": "String",
+      "code": "String JAVA_EXT_DIRS;"
+    },
+    {
+      "name": "JAVA_HOME",
+      "type": "String",
+      "code": "String JAVA_HOME;"
+    },
+    {
+      "name": "JAVA_IO_TMPDIR",
+      "type": "String",
+      "code": "String JAVA_IO_TMPDIR;"
+    },
+    {
+      "name": "JAVA_LIBRARY_PATH",
+      "type": "String",
+      "code": "String JAVA_LIBRARY_PATH;"
+    },
+    {
+      "name": "JAVA_RUNTIME_NAME",
+      "type": "String",
+      "code": "String JAVA_RUNTIME_NAME;"
+    },
+    {
+      "name": "JAVA_RUNTIME_VERSION",
+      "type": "String",
+      "code": "String JAVA_RUNTIME_VERSION;"
+    },
+    {
+      "name": "JAVA_SPECIFICATION_NAME",
+      "type": "String",
+      "code": "String JAVA_SPECIFICATION_NAME;"
+    },
+    {
+      "name": "JAVA_SPECIFICATION_VENDOR",
+      "type": "String",
+      "code": "String JAVA_SPECIFICATION_VENDOR;"
+    },
+    {
+      "name": "JAVA_SPECIFICATION_VERSION",
+      "type": "String",
+      "code": "String JAVA_SPECIFICATION_VERSION;"
+    },
+    {
+      "name": "JAVA_UTIL_PREFS_PREFERENCES_FACTORY",
+      "type": "String",
+      "code": "String JAVA_UTIL_PREFS_PREFERENCES_FACTORY;"
+    },
+    {
+      "name": "JAVA_VENDOR",
+      "type": "String",
+      "code": "String JAVA_VENDOR;"
+    },
+    {
+      "name": "JAVA_VENDOR_URL",
+      "type": "String",
+      "code": "String JAVA_VENDOR_URL;"
+    },
+    {
+      "name": "JAVA_VERSION",
+      "type": "String",
+      "code": "String JAVA_VERSION;"
+    },
+    {
+      "name": "JAVA_VM_INFO",
+      "type": "String",
+      "code": "String JAVA_VM_INFO;"
+    },
+    {
+      "name": "JAVA_VM_NAME",
+      "type": "String",
+      "code": "String JAVA_VM_NAME;"
+    },
+    {
+      "name": "JAVA_VM_SPECIFICATION_NAME",
+      "type": "String",
+      "code": "String JAVA_VM_SPECIFICATION_NAME;"
+    },
+    {
+      "name": "JAVA_VM_SPECIFICATION_VENDOR",
+      "type": "String",
+      "code": "String JAVA_VM_SPECIFICATION_VENDOR;"
+    },
+    {
+      "name": "JAVA_VM_SPECIFICATION_VERSION",
+      "type": "String",
+      "code": "String JAVA_VM_SPECIFICATION_VERSION;"
+    },
+    {
+      "name": "JAVA_VM_VENDOR",
+      "type": "String",
+      "code": "String JAVA_VM_VENDOR;"
+    },
+    {
+      "name": "JAVA_VM_VERSION",
+      "type": "String",
+      "code": "String JAVA_VM_VERSION;"
+    },
+    {
+      "name": "LINE_SEPARATOR",
+      "type": "String",
+      "code": "String LINE_SEPARATOR;"
+    },
+    {
+      "name": "OS_ARCH",
+      "type": "String",
+      "code": "String OS_ARCH;"
+    },
+    {
+      "name": "OS_NAME",
+      "type": "String",
+      "code": "String OS_NAME;"
+    },
+    {
+      "name": "OS_VERSION",
+      "type": "String",
+      "code": "String OS_VERSION;"
+    },
+    {
+      "name": "PATH_SEPARATOR",
+      "type": "String",
+      "code": "String PATH_SEPARATOR;"
+    },
+    {
+      "name": "USER_COUNTRY",
+      "type": "String",
+      "code": "String USER_COUNTRY;"
+    },
+    {
+      "name": "USER_DIR",
+      "type": "String",
+      "code": "String USER_DIR;"
+    },
+    {
+      "name": "USER_HOME",
+      "type": "String",
+      "code": "String USER_HOME;"
+    },
+    {
+      "name": "USER_LANGUAGE",
+      "type": "String",
+      "code": "String USER_LANGUAGE;"
+    },
+    {
+      "name": "USER_NAME",
+      "type": "String",
+      "code": "String USER_NAME;"
+    },
+    {
+      "name": "USER_TIMEZONE",
+      "type": "String",
+      "code": "String USER_TIMEZONE;"
+    },
+    {
+      "name": "JAVA_VERSION_TRIMMED",
+      "type": "String",
+      "code": "String JAVA_VERSION_TRIMMED;"
+    },
+    {
+      "name": "JAVA_VERSION_FLOAT",
+      "type": "float",
+      "code": "float JAVA_VERSION_FLOAT;"
+    },
+    {
+      "name": "JAVA_VERSION_INT",
+      "type": "int",
+      "code": "int JAVA_VERSION_INT;"
+    },
+    {
+      "name": "IS_JAVA_1_1",
+      "type": "boolean",
+      "code": "boolean IS_JAVA_1_1;"
+    },
+    {
+      "name": "IS_JAVA_1_2",
+      "type": "boolean",
+      "code": "boolean IS_JAVA_1_2;"
+    },
+    {
+      "name": "IS_JAVA_1_3",
+      "type": "boolean",
+      "code": "boolean IS_JAVA_1_3;"
+    },
+    {
+      "name": "IS_JAVA_1_4",
+      "type": "boolean",
+      "code": "boolean IS_JAVA_1_4;"
+    },
+    {
+      "name": "IS_JAVA_1_5",
+      "type": "boolean",
+      "code": "boolean IS_JAVA_1_5;"
+    },
+    {
+      "name": "IS_JAVA_1_6",
+      "type": "boolean",
+      "code": "boolean IS_JAVA_1_6;"
+    },
+    {
+      "name": "IS_JAVA_1_7",
+      "type": "boolean",
+      "code": "boolean IS_JAVA_1_7;"
+    },
+    {
+      "name": "IS_OS_AIX",
+      "type": "boolean",
+      "code": "boolean IS_OS_AIX;"
+    },
+    {
+      "name": "IS_OS_HP_UX",
+      "type": "boolean",
+      "code": "boolean IS_OS_HP_UX;"
+    },
+    {
+      "name": "IS_OS_IRIX",
+      "type": "boolean",
+      "code": "boolean IS_OS_IRIX;"
+    },
+    {
+      "name": "IS_OS_LINUX",
+      "type": "boolean",
+      "code": "boolean IS_OS_LINUX;"
+    },
+    {
+      "name": "IS_OS_MAC",
+      "type": "boolean",
+      "code": "boolean IS_OS_MAC;"
+    },
+    {
+      "name": "IS_OS_MAC_OSX",
+      "type": "boolean",
+      "code": "boolean IS_OS_MAC_OSX;"
+    },
+    {
+      "name": "IS_OS_OS2",
+      "type": "boolean",
+      "code": "boolean IS_OS_OS2;"
+    },
+    {
+      "name": "IS_OS_SOLARIS",
+      "type": "boolean",
+      "code": "boolean IS_OS_SOLARIS;"
+    },
+    {
+      "name": "IS_OS_SUN_OS",
+      "type": "boolean",
+      "code": "boolean IS_OS_SUN_OS;"
+    },
+    {
+      "name": "IS_OS_UNIX",
+      "type": "boolean",
+      "code": "boolean IS_OS_UNIX;"
+    },
+    {
+      "name": "IS_OS_WINDOWS",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_2000",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_2000;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_95",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_95;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_98",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_98;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_ME",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_ME;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_NT",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_NT;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_XP",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_XP;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_VISTA",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_VISTA;"
+    },
+    {
+      "name": "IS_OS_WINDOWS_7",
+      "type": "boolean",
+      "code": "boolean IS_OS_WINDOWS_7;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "getJavaHome",
+      "signature": "getJavaHome()",
+      "code": "    public static File getJavaHome() {\n        return new File(System.getProperty(JAVA_HOME_KEY));\n    }"
+    },
+    {
+      "name": "getJavaIoTmpDir",
+      "signature": "getJavaIoTmpDir()",
+      "code": "    public static File getJavaIoTmpDir() {\n        return new File(System.getProperty(JAVA_IO_TMPDIR_KEY));\n    }"
+    },
+    {
+      "name": "getJavaVersionAsFloat",
+      "signature": "getJavaVersionAsFloat()",
+      "code": "    private static float getJavaVersionAsFloat() {\n        return toVersionFloat(toJavaVersionIntArray(SystemUtils.JAVA_VERSION, JAVA_VERSION_TRIM_SIZE));\n    }"
+    },
+    {
+      "name": "getJavaVersionAsInt",
+      "signature": "getJavaVersionAsInt()",
+      "code": "    private static int getJavaVersionAsInt() {\n        return toVersionInt(toJavaVersionIntArray(SystemUtils.JAVA_VERSION, JAVA_VERSION_TRIM_SIZE));\n    }"
+    },
+    {
+      "name": "getJavaVersionMatches",
+      "signature": "getJavaVersionMatches(String versionPrefix)",
+      "code": "    private static boolean getJavaVersionMatches(String versionPrefix) {\n        return isJavaVersionMatch(JAVA_VERSION_TRIMMED, versionPrefix);\n    }"
+    },
+    {
+      "name": "getJavaVersionTrimmed",
+      "signature": "getJavaVersionTrimmed()",
+      "code": "    private static String getJavaVersionTrimmed() {\n        if (JAVA_VERSION != null) {\n            for (int i = 0; i < JAVA_VERSION.length(); i++) {\n                char ch = JAVA_VERSION.charAt(i);\n                if (ch >= '0' && ch <= '9') {\n                    return JAVA_VERSION.substring(i);\n                }\n            }\n        }\n        return null;\n    }"
+    },
+    {
+      "name": "getOSMatches",
+      "signature": "getOSMatches(String osNamePrefix, String osVersionPrefix)",
+      "code": "    private static boolean getOSMatches(String osNamePrefix, String osVersionPrefix) {\n        return isOSMatch(OS_NAME, OS_VERSION, osNamePrefix, osVersionPrefix);\n    }"
+    },
+    {
+      "name": "getOSMatchesName",
+      "signature": "getOSMatchesName(String osNamePrefix)",
+      "code": "    private static boolean getOSMatchesName(String osNamePrefix) {\n        return isOSNameMatch(OS_NAME, osNamePrefix);\n    }"
+    },
+    {
+      "name": "getSystemProperty",
+      "signature": "getSystemProperty(String property)",
+      "code": "    private static String getSystemProperty(String property) {\n        try {\n            return System.getProperty(property);\n        } catch (SecurityException ex) {\n            // we are not allowed to look at this property\n            System.err.println(\"Caught a SecurityException reading the system property '\" + property\n                    + \"'; the SystemUtils property value will default to null.\");\n            return null;\n        }\n    }"
+    },
+    {
+      "name": "getUserDir",
+      "signature": "getUserDir()",
+      "code": "    public static File getUserDir() {\n        return new File(System.getProperty(USER_DIR_KEY));\n    }"
+    },
+    {
+      "name": "getUserHome",
+      "signature": "getUserHome()",
+      "code": "    public static File getUserHome() {\n        return new File(System.getProperty(USER_HOME_KEY));\n    }"
+    },
+    {
+      "name": "isJavaAwtHeadless",
+      "signature": "isJavaAwtHeadless()",
+      "code": "    public static boolean isJavaAwtHeadless() {\n        return JAVA_AWT_HEADLESS != null ? JAVA_AWT_HEADLESS.equals(Boolean.TRUE.toString()) : false;\n    }"
+    },
+    {
+      "name": "isJavaVersionAtLeast",
+      "signature": "isJavaVersionAtLeast(float requiredVersion)",
+      "code": "    public static boolean isJavaVersionAtLeast(float requiredVersion) {\n        return JAVA_VERSION_FLOAT >= requiredVersion;\n    }"
+    },
+    {
+      "name": "isJavaVersionAtLeast",
+      "signature": "isJavaVersionAtLeast(int requiredVersion)",
+      "code": "    public static boolean isJavaVersionAtLeast(int requiredVersion) {\n        return JAVA_VERSION_INT >= requiredVersion;\n    }"
+    },
+    {
+      "name": "isJavaVersionMatch",
+      "signature": "isJavaVersionMatch(String version, String versionPrefix)",
+      "code": "    static boolean isJavaVersionMatch(String version, String versionPrefix) {\n        if (version == null) {\n            return false;\n        }\n        return version.startsWith(versionPrefix);\n    }"
+    },
+    {
+      "name": "isOSMatch",
+      "signature": "isOSMatch(String osName, String osVersion, String osNamePrefix, String osVersionPrefix)",
+      "code": "    static boolean isOSMatch(String osName, String osVersion, String osNamePrefix, String osVersionPrefix) {\n        if (osName == null || osVersion == null) {\n            return false;\n        }\n        return osName.startsWith(osNamePrefix) && osVersion.startsWith(osVersionPrefix);\n    }"
+    },
+    {
+      "name": "isOSNameMatch",
+      "signature": "isOSNameMatch(String osName, String osNamePrefix)",
+      "code": "    static boolean isOSNameMatch(String osName, String osNamePrefix) {\n        if (osName == null) {\n            return false;\n        }\n        return osName.startsWith(osNamePrefix);\n    }"
+    },
+    {
+      "name": "toJavaVersionFloat",
+      "signature": "toJavaVersionFloat(String version)",
+      "code": "    static float toJavaVersionFloat(String version) {\n        return toVersionFloat(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }"
+    },
+    {
+      "name": "toJavaVersionInt",
+      "signature": "toJavaVersionInt(String version)",
+      "code": "    static float toJavaVersionInt(String version) {\n        return toVersionInt(toJavaVersionIntArray(version, JAVA_VERSION_TRIM_SIZE));\n    }"
+    },
+    {
+      "name": "toJavaVersionIntArray",
+      "signature": "toJavaVersionIntArray(String version)",
+      "code": "    static int[] toJavaVersionIntArray(String version) {\n        return toJavaVersionIntArray(version, Integer.MAX_VALUE);\n    }"
+    },
+    {
+      "name": "toJavaVersionIntArray",
+      "signature": "toJavaVersionIntArray(String version, int limit)",
+      "code": "    private static int[] toJavaVersionIntArray(String version, int limit) {\n        if (version == null) {\n            return ArrayUtils.EMPTY_INT_ARRAY;\n        }\n        String[] strings = Pattern.compile(\"[^\\\\d]\").split(version);\n        int[] ints = new int[Math.min(limit, strings.length)];\n        int j = 0;\n        for (int i = 0; i < strings.length && j < limit; i++) {\n            String s = strings[i];\n            if (s.length() > 0) {\n                ints[j++] = Integer.parseInt(s);\n            }\n        }\n        return ints;\n    }"
+    },
+    {
+      "name": "toVersionFloat",
+      "signature": "toVersionFloat(int javaVersions)",
+      "code": "    private static float toVersionFloat(int[] javaVersions) {\n        if (javaVersions == null || javaVersions.length == 0) {\n            return 0f;\n        }\n        if (javaVersions.length == 1) {\n            return javaVersions[0];\n        }\n        StringBuilder builder = new StringBuilder();\n        builder.append(javaVersions[0]);\n        builder.append('.');\n        for (int i = 1; i < javaVersions.length; i++) {\n            builder.append(javaVersions[i]);\n        }\n        try {\n            return Float.parseFloat(builder.toString());\n        } catch (Exception ex) {\n            return 0f;\n        }\n    }"
+    },
+    {
+      "name": "toVersionInt",
+      "signature": "toVersionInt(int javaVersions)",
+      "code": "    private static int toVersionInt(int[] javaVersions) {\n        if (javaVersions == null) {\n            return 0;\n        }\n        int intVersion = 0;\n        int len = javaVersions.length;\n        if (len >= 1) {\n            intVersion = javaVersions[0] * 100;\n        }\n        if (len >= 2) {\n            intVersion += javaVersions[1] * 10;\n        }\n        if (len >= 3) {\n            intVersion += javaVersions[2];\n        }\n        return intVersion;\n    }"
+    }
+  ]
+}

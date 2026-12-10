@@ -1,0 +1,72 @@
+{
+  "fields": [
+    {
+      "name": "chromosomes",
+      "type": "List",
+      "code": "List chromosomes;"
+    },
+    {
+      "name": "populationLimit",
+      "type": "int",
+      "code": "int populationLimit;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "setChromosomes",
+      "signature": "setChromosomes(List chromosomes)",
+      "code": "    public void setChromosomes(final List<Chromosome> chromosomes) {\n        if (chromosomes == null) {\n            throw new NullArgumentException();\n        }\n        if (chromosomes.size() > populationLimit) {\n            throw new NumberIsTooLargeException(LocalizedFormats.LIST_OF_CHROMOSOMES_BIGGER_THAN_POPULATION_SIZE,\n                                                chromosomes.size(), populationLimit, false);\n        }\n        this.chromosomes.clear();\n        this.chromosomes.addAll(chromosomes);\n    }"
+    },
+    {
+      "name": "addChromosomes",
+      "signature": "addChromosomes(Collection chromosomeColl)",
+      "code": "    public void addChromosomes(final Collection<Chromosome> chromosomeColl) {\n        if (chromosomes.size() + chromosomeColl.size() > populationLimit) {\n            throw new NumberIsTooLargeException(LocalizedFormats.LIST_OF_CHROMOSOMES_BIGGER_THAN_POPULATION_SIZE,\n                                                chromosomes.size(), populationLimit, false);\n        }\n        this.chromosomes.addAll(chromosomeColl);\n    }"
+    },
+    {
+      "name": "getChromosomes",
+      "signature": "getChromosomes()",
+      "code": "    public List<Chromosome> getChromosomes() {\n        return Collections.unmodifiableList(chromosomes);\n    }"
+    },
+    {
+      "name": "getChromosomeList",
+      "signature": "getChromosomeList()",
+      "code": "    protected List<Chromosome> getChromosomeList() {\n        return chromosomes;\n    }"
+    },
+    {
+      "name": "addChromosome",
+      "signature": "addChromosome(Chromosome chromosome)",
+      "code": "    public void addChromosome(final Chromosome chromosome) {\n        if (chromosomes.size() >= populationLimit) {\n            throw new NumberIsTooLargeException(LocalizedFormats.LIST_OF_CHROMOSOMES_BIGGER_THAN_POPULATION_SIZE,\n                                                chromosomes.size(), populationLimit, false);\n        }\n        this.chromosomes.add(chromosome);\n    }"
+    },
+    {
+      "name": "getFittestChromosome",
+      "signature": "getFittestChromosome()",
+      "code": "    public Chromosome getFittestChromosome() {\n        // best so far\n        Chromosome bestChromosome = this.chromosomes.get(0);\n        for (Chromosome chromosome : this.chromosomes) {\n            if (chromosome.compareTo(bestChromosome) > 0) {\n                // better chromosome found\n                bestChromosome = chromosome;\n            }\n        }\n        return bestChromosome;\n    }"
+    },
+    {
+      "name": "getPopulationLimit",
+      "signature": "getPopulationLimit()",
+      "code": "    public int getPopulationLimit() {\n        return this.populationLimit;\n    }"
+    },
+    {
+      "name": "setPopulationLimit",
+      "signature": "setPopulationLimit(int populationLimit)",
+      "code": "    public void setPopulationLimit(final int populationLimit) {\n        if (populationLimit <= 0) {\n            throw new NotPositiveException(LocalizedFormats.POPULATION_LIMIT_NOT_POSITIVE, populationLimit);\n        }\n        if (populationLimit < chromosomes.size()) {\n            throw new NumberIsTooSmallException(populationLimit, chromosomes.size(), true);\n        }\n        this.populationLimit = populationLimit;\n    }"
+    },
+    {
+      "name": "getPopulationSize",
+      "signature": "getPopulationSize()",
+      "code": "    public int getPopulationSize() {\n        return this.chromosomes.size();\n    }"
+    },
+    {
+      "name": "toString",
+      "signature": "toString()",
+      "code": "    public String toString() {\n        return this.chromosomes.toString();\n    }"
+    },
+    {
+      "name": "iterator",
+      "signature": "iterator()",
+      "code": "    public Iterator<Chromosome> iterator() {\n        return chromosomes.iterator();\n    }"
+    }
+  ]
+}

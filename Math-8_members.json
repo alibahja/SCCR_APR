@@ -1,0 +1,47 @@
+{
+  "fields": [
+    {
+      "name": "random",
+      "type": "RandomGenerator",
+      "code": "RandomGenerator random;"
+    },
+    {
+      "name": "singletons",
+      "type": "List",
+      "code": "List singletons;"
+    },
+    {
+      "name": "probabilities",
+      "type": "double",
+      "code": "double probabilities;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "reseedRandomGenerator",
+      "signature": "reseedRandomGenerator(long seed)",
+      "code": "    public void reseedRandomGenerator(long seed) {\n        random.setSeed(seed);\n    }"
+    },
+    {
+      "name": "probability",
+      "signature": "probability(T x)",
+      "code": "    double probability(final T x) {\n        double probability = 0;\n\n        for (int i = 0; i < probabilities.length; i++) {\n            if ((x == null && singletons.get(i) == null) ||\n                (x != null && x.equals(singletons.get(i)))) {\n                probability += probabilities[i];\n            }\n        }\n\n        return probability;\n    }"
+    },
+    {
+      "name": "getSamples",
+      "signature": "getSamples()",
+      "code": "    public List<Pair<T, Double>> getSamples() {\n        final List<Pair<T, Double>> samples = new ArrayList<Pair<T, Double>>(probabilities.length);\n\n        for (int i = 0; i < probabilities.length; i++) {\n            samples.add(new Pair<T, Double>(singletons.get(i), probabilities[i]));\n        }\n\n        return samples;\n    }"
+    },
+    {
+      "name": "sample",
+      "signature": "sample()",
+      "code": "    public T sample() {\n        final double randomValue = random.nextDouble();\n        double sum = 0;\n\n        for (int i = 0; i < probabilities.length; i++) {\n            sum += probabilities[i];\n            if (randomValue < sum) {\n                return singletons.get(i);\n            }\n        }\n\n        /* This should never happen, but it ensures we will return a correct\n         * object in case the loop above has some floating point inequality\n         * problem on the final iteration. */\n        return singletons.get(singletons.size() - 1);\n    }"
+    },
+    {
+      "name": "sample",
+      "signature": "sample(int sampleSize)",
+      "code": "    public T[] sample(int sampleSize) throws NotStrictlyPositiveException {\n        if (sampleSize <= 0) {\n            throw new NotStrictlyPositiveException(LocalizedFormats.NUMBER_OF_SAMPLES,\n                    sampleSize);\n        }\n\n        final T[]out = (T[]) java.lang.reflect.Array.newInstance(singletons.get(0).getClass(), sampleSize);\n\n        for (int i = 0; i < sampleSize; i++) {\n            out[i] = sample();\n        }\n\n        return out;\n\n    }"
+    }
+  ]
+}

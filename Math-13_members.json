@@ -1,0 +1,162 @@
+{
+  "fields": [
+    {
+      "name": "DEFAULT_SINGULARITY_THRESHOLD",
+      "type": "double",
+      "code": "double DEFAULT_SINGULARITY_THRESHOLD;"
+    },
+    {
+      "name": "weightedResidualJacobian",
+      "type": "double",
+      "code": "double weightedResidualJacobian;"
+    },
+    {
+      "name": "cols",
+      "type": "int",
+      "code": "int cols;"
+    },
+    {
+      "name": "rows",
+      "type": "int",
+      "code": "int rows;"
+    },
+    {
+      "name": "point",
+      "type": "double",
+      "code": "double point;"
+    },
+    {
+      "name": "objective",
+      "type": "double",
+      "code": "double objective;"
+    },
+    {
+      "name": "weightedResiduals",
+      "type": "double",
+      "code": "double weightedResiduals;"
+    },
+    {
+      "name": "cost",
+      "type": "double",
+      "code": "double cost;"
+    },
+    {
+      "name": "jF",
+      "type": "MultivariateDifferentiableVectorFunction",
+      "code": "MultivariateDifferentiableVectorFunction jF;"
+    },
+    {
+      "name": "jacobianEvaluations",
+      "type": "int",
+      "code": "int jacobianEvaluations;"
+    },
+    {
+      "name": "weightMatrixSqrt",
+      "type": "RealMatrix",
+      "code": "RealMatrix weightMatrixSqrt;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "getJacobianEvaluations",
+      "signature": "getJacobianEvaluations()",
+      "code": "    public int getJacobianEvaluations() {\n        return jacobianEvaluations;\n    }"
+    },
+    {
+      "name": "updateJacobian",
+      "signature": "updateJacobian()",
+      "code": "    protected void updateJacobian() {\n        final RealMatrix weightedJacobian = computeWeightedJacobian(point);\n        weightedResidualJacobian = weightedJacobian.scalarMultiply(-1).getData();\n    }"
+    },
+    {
+      "name": "computeWeightedJacobian",
+      "signature": "computeWeightedJacobian(double params)",
+      "code": "    protected RealMatrix computeWeightedJacobian(double[] params) {\n        ++jacobianEvaluations;\n\n        final DerivativeStructure[] dsPoint = new DerivativeStructure[params.length];\n        final int nC = params.length;\n        for (int i = 0; i < nC; ++i) {\n            dsPoint[i] = new DerivativeStructure(nC, 1, i, params[i]);\n        }\n        final DerivativeStructure[] dsValue = jF.value(dsPoint);\n        final int nR = getTarget().length;\n        if (dsValue.length != nR) {\n            throw new DimensionMismatchException(dsValue.length, nR);\n        }\n        final double[][] jacobianData = new double[nR][nC];\n        for (int i = 0; i < nR; ++i) {\n            int[] orders = new int[nC];\n            for (int j = 0; j < nC; ++j) {\n                orders[j] = 1;\n                jacobianData[i][j] = dsValue[i].getPartialDerivative(orders);\n                orders[j] = 0;\n            }\n        }\n\n        return weightMatrixSqrt.multiply(MatrixUtils.createRealMatrix(jacobianData));\n    }"
+    },
+    {
+      "name": "updateResidualsAndCost",
+      "signature": "updateResidualsAndCost()",
+      "code": "    protected void updateResidualsAndCost() {\n        objective = computeObjectiveValue(point);\n        final double[] res = computeResiduals(objective);\n\n        // Compute cost.\n        cost = computeCost(res);\n\n        // Compute weighted residuals.\n        final ArrayRealVector residuals = new ArrayRealVector(res);\n        weightedResiduals = weightMatrixSqrt.operate(residuals).toArray();\n    }"
+    },
+    {
+      "name": "computeCost",
+      "signature": "computeCost(double residuals)",
+      "code": "    protected double computeCost(double[] residuals) {\n        final ArrayRealVector r = new ArrayRealVector(residuals);\n        return FastMath.sqrt(r.dotProduct(getWeight().operate(r)));\n    }"
+    },
+    {
+      "name": "getRMS",
+      "signature": "getRMS()",
+      "code": "    public double getRMS() {\n        return FastMath.sqrt(getChiSquare() / rows);\n    }"
+    },
+    {
+      "name": "getChiSquare",
+      "signature": "getChiSquare()",
+      "code": "    public double getChiSquare() {\n        return cost * cost;\n    }"
+    },
+    {
+      "name": "getWeightSquareRoot",
+      "signature": "getWeightSquareRoot()",
+      "code": "    public RealMatrix getWeightSquareRoot() {\n        return weightMatrixSqrt.copy();\n    }"
+    },
+    {
+      "name": "setCost",
+      "signature": "setCost(double cost)",
+      "code": "    protected void setCost(double cost) {\n        this.cost = cost;\n    }"
+    },
+    {
+      "name": "getCovariances",
+      "signature": "getCovariances()",
+      "code": "    public double[][] getCovariances() {\n        return getCovariances(DEFAULT_SINGULARITY_THRESHOLD);\n    }"
+    },
+    {
+      "name": "getCovariances",
+      "signature": "getCovariances(double threshold)",
+      "code": "    public double[][] getCovariances(double threshold) {\n        return computeCovariances(point, threshold);\n    }"
+    },
+    {
+      "name": "computeCovariances",
+      "signature": "computeCovariances(double params, double threshold)",
+      "code": "    public double[][] computeCovariances(double[] params,\n                                         double threshold) {\n        // Set up the Jacobian.\n        final RealMatrix j = computeWeightedJacobian(params);\n\n        // Compute transpose(J)J.\n        final RealMatrix jTj = j.transpose().multiply(j);\n\n        // Compute the covariances matrix.\n        final DecompositionSolver solver\n            = new QRDecomposition(jTj, threshold).getSolver();\n        return solver.getInverse().getData();\n    }"
+    },
+    {
+      "name": "guessParametersErrors",
+      "signature": "guessParametersErrors()",
+      "code": "    public double[] guessParametersErrors() {\n        if (rows <= cols) {\n            throw new NumberIsTooSmallException(LocalizedFormats.NO_DEGREES_OF_FREEDOM,\n                                                rows, cols, false);\n        }\n        double[] errors = new double[cols];\n        final double c = FastMath.sqrt(getChiSquare() / (rows - cols));\n        double[][] covar = computeCovariances(point, 1e-14);\n        for (int i = 0; i < errors.length; ++i) {\n            errors[i] = FastMath.sqrt(covar[i][i]) * c;\n        }\n        return errors;\n    }"
+    },
+    {
+      "name": "computeSigma",
+      "signature": "computeSigma(double params, double covarianceSingularityThreshold)",
+      "code": "    public double[] computeSigma(double[] params,\n                                 double covarianceSingularityThreshold) {\n        final int nC = params.length;\n        final double[] sig = new double[nC];\n        final double[][] cov = computeCovariances(params, covarianceSingularityThreshold);\n        for (int i = 0; i < nC; ++i) {\n            sig[i] = FastMath.sqrt(cov[i][i]);\n        }\n        return sig;\n    }"
+    },
+    {
+      "name": "optimize",
+      "signature": "optimize(int maxEval, DifferentiableMultivariateVectorFunction f, double target, double weights, double startPoint)",
+      "code": "    public PointVectorValuePair optimize(int maxEval,\n                                         final DifferentiableMultivariateVectorFunction f,\n                                         final double[] target, final double[] weights,\n                                         final double[] startPoint) {\n        return optimizeInternal(maxEval,\n                                FunctionUtils.toMultivariateDifferentiableVectorFunction(f),\n                                new Target(target),\n                                new Weight(weights),\n                                new InitialGuess(startPoint));\n    }"
+    },
+    {
+      "name": "optimize",
+      "signature": "optimize(int maxEval, MultivariateDifferentiableVectorFunction f, double target, double weights, double startPoint)",
+      "code": "    public PointVectorValuePair optimize(final int maxEval,\n                                         final MultivariateDifferentiableVectorFunction f,\n                                         final double[] target, final double[] weights,\n                                         final double[] startPoint) {\n        return optimizeInternal(maxEval, f,\n                                new Target(target),\n                                new Weight(weights),\n                                new InitialGuess(startPoint));\n    }"
+    },
+    {
+      "name": "optimizeInternal",
+      "signature": "optimizeInternal(int maxEval, MultivariateDifferentiableVectorFunction f, OptimizationData optData)",
+      "code": "    protected PointVectorValuePair optimizeInternal(final int maxEval,\n                                                    final MultivariateDifferentiableVectorFunction f,\n                                                    OptimizationData... optData) {\n        // XXX Conversion will be removed when the generic argument of the\n        // base class becomes \"MultivariateDifferentiableVectorFunction\".\n        return super.optimizeInternal(maxEval, FunctionUtils.toDifferentiableMultivariateVectorFunction(f), optData);\n    }"
+    },
+    {
+      "name": "setUp",
+      "signature": "setUp()",
+      "code": "    protected void setUp() {\n        super.setUp();\n\n        // Reset counter.\n        jacobianEvaluations = 0;\n\n        // Square-root of the weight matrix.\n        weightMatrixSqrt = squareRoot(getWeight());\n\n        // Store least squares problem characteristics.\n        // XXX The conversion won't be necessary when the generic argument of\n        // the base class becomes \"MultivariateDifferentiableVectorFunction\".\n        // XXX \"jF\" is not strictly necessary anymore but is currently more\n        // efficient than converting the value returned from \"getObjectiveFunction()\"\n        // every time it is used.\n        jF = FunctionUtils.toMultivariateDifferentiableVectorFunction((DifferentiableMultivariateVectorFunction) getObjectiveFunction());\n\n        // Arrays shared with \"private\" and \"protected\" methods.\n        point = getStartPoint();\n        rows = getTarget().length;\n        cols = point.length;\n    }"
+    },
+    {
+      "name": "computeResiduals",
+      "signature": "computeResiduals(double objectiveValue)",
+      "code": "    protected double[] computeResiduals(double[] objectiveValue) {\n        final double[] target = getTarget();\n        if (objectiveValue.length != target.length) {\n            throw new DimensionMismatchException(target.length,\n                                                 objectiveValue.length);\n        }\n\n        final double[] residuals = new double[target.length];\n        for (int i = 0; i < target.length; i++) {\n            residuals[i] = target[i] - objectiveValue[i];\n        }\n\n        return residuals;\n    }"
+    },
+    {
+      "name": "squareRoot",
+      "signature": "squareRoot(RealMatrix m)",
+      "code": "    private RealMatrix squareRoot(RealMatrix m) {\n            final EigenDecomposition dec = new EigenDecomposition(m);\n            return dec.getSquareRoot();\n    }"
+    }
+  ]
+}

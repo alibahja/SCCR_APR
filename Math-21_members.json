@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "name": "root",
+      "type": "RealMatrix",
+      "code": "RealMatrix root;"
+    },
+    {
+      "name": "rank",
+      "type": "int",
+      "code": "int rank;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "getRootMatrix",
+      "signature": "getRootMatrix()",
+      "code": "    public RealMatrix getRootMatrix() {\n        return root;\n    }"
+    },
+    {
+      "name": "getRank",
+      "signature": "getRank()",
+      "code": "    public int getRank() {\n        return rank;\n    }"
+    }
+  ]
+}

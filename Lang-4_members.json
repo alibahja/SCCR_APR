@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "name": "lookupMap",
+      "type": "HashMap",
+      "code": "HashMap lookupMap;"
+    },
+    {
+      "name": "shortest",
+      "type": "int",
+      "code": "int shortest;"
+    },
+    {
+      "name": "longest",
+      "type": "int",
+      "code": "int longest;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "translate",
+      "signature": "translate(CharSequence input, int index, Writer out)",
+      "code": "    public int translate(final CharSequence input, final int index, final Writer out) throws IOException {\n        int max = longest;\n        if (index + longest > input.length()) {\n            max = input.length() - index;\n        }\n        // descend so as to get a greedy algorithm\n        for (int i = max; i >= shortest; i--) {\n            final CharSequence subSeq = input.subSequence(index, index + i);\n            final CharSequence result = lookupMap.get(subSeq);\n            if (result != null) {\n                out.write(result.toString());\n                return i;\n            }\n        }\n        return 0;\n    }"
+    }
+  ]
+}

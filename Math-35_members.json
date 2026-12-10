@@ -1,0 +1,27 @@
+{
+  "fields": [
+    {
+      "name": "elitismRate",
+      "type": "double",
+      "code": "double elitismRate;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "nextGeneration",
+      "signature": "nextGeneration()",
+      "code": "    public Population nextGeneration() {\n        // initialize a new generation with the same parameters\n        ElitisticListPopulation nextGeneration = new ElitisticListPopulation(this.getPopulationLimit(), this.getElitismRate());\n\n        List<Chromosome> oldChromosomes = this.getChromosomes();\n        Collections.sort(oldChromosomes);\n\n        // index of the last \"not good enough\" chromosome\n        int boundIndex = (int) FastMath.ceil((1.0 - this.getElitismRate()) * oldChromosomes.size());\n        for (int i=boundIndex; i<oldChromosomes.size(); i++) {\n            nextGeneration.addChromosome(oldChromosomes.get(i));\n        }\n        return nextGeneration;\n    }"
+    },
+    {
+      "name": "setElitismRate",
+      "signature": "setElitismRate(double elitismRate)",
+      "code": "    public void setElitismRate(final double elitismRate) {\n        if (elitismRate < 0 || elitismRate > 1) {\n            throw new OutOfRangeException(LocalizedFormats.ELITISM_RATE, elitismRate, 0, 1);\n        }\n        this.elitismRate = elitismRate;\n    }"
+    },
+    {
+      "name": "getElitismRate",
+      "signature": "getElitismRate()",
+      "code": "    public double getElitismRate() {\n        return this.elitismRate;\n    }"
+    }
+  ]
+}

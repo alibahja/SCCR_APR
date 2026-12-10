@@ -1,0 +1,882 @@
+{
+  "fields": [
+    {
+      "name": "EMPTY",
+      "type": "String",
+      "code": "String EMPTY;"
+    },
+    {
+      "name": "INDEX_NOT_FOUND",
+      "type": "int",
+      "code": "int INDEX_NOT_FOUND;"
+    },
+    {
+      "name": "PAD_LIMIT",
+      "type": "int",
+      "code": "int PAD_LIMIT;"
+    },
+    {
+      "name": "WHITESPACE_BLOCK",
+      "type": "Pattern",
+      "code": "Pattern WHITESPACE_BLOCK;"
+    },
+    {
+      "name": "sunAvailable",
+      "type": "boolean",
+      "code": "boolean sunAvailable;"
+    },
+    {
+      "name": "sunDecomposeMethod",
+      "type": "Method",
+      "code": "Method sunDecomposeMethod;"
+    },
+    {
+      "name": "sunPattern",
+      "type": "Pattern",
+      "code": "Pattern sunPattern;"
+    },
+    {
+      "name": "java6Available",
+      "type": "boolean",
+      "code": "boolean java6Available;"
+    },
+    {
+      "name": "java6NormalizeMethod",
+      "type": "Method",
+      "code": "Method java6NormalizeMethod;"
+    },
+    {
+      "name": "java6NormalizerFormNFD",
+      "type": "Object",
+      "code": "Object java6NormalizerFormNFD;"
+    },
+    {
+      "name": "java6Pattern",
+      "type": "Pattern",
+      "code": "Pattern java6Pattern;"
+    }
+  ],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "isEmpty",
+      "signature": "isEmpty(CharSequence cs)",
+      "code": "    public static boolean isEmpty(CharSequence cs) {\n        return cs == null || cs.length() == 0;\n    }"
+    },
+    {
+      "name": "isNotEmpty",
+      "signature": "isNotEmpty(CharSequence cs)",
+      "code": "    public static boolean isNotEmpty(CharSequence cs) {\n        return !StringUtils.isEmpty(cs);\n    }"
+    },
+    {
+      "name": "isBlank",
+      "signature": "isBlank(CharSequence cs)",
+      "code": "    public static boolean isBlank(CharSequence cs) {\n        int strLen;\n        if (cs == null || (strLen = cs.length()) == 0) {\n            return true;\n        }\n        for (int i = 0; i < strLen; i++) {\n            if ((Character.isWhitespace(cs.charAt(i)) == false)) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isNotBlank",
+      "signature": "isNotBlank(CharSequence cs)",
+      "code": "    public static boolean isNotBlank(CharSequence cs) {\n        return !StringUtils.isBlank(cs);\n    }"
+    },
+    {
+      "name": "trim",
+      "signature": "trim(String str)",
+      "code": "    public static String trim(String str) {\n        return str == null ? null : str.trim();\n    }"
+    },
+    {
+      "name": "trimToNull",
+      "signature": "trimToNull(String str)",
+      "code": "    public static String trimToNull(String str) {\n        String ts = trim(str);\n        return isEmpty(ts) ? null : ts;\n    }"
+    },
+    {
+      "name": "trimToEmpty",
+      "signature": "trimToEmpty(String str)",
+      "code": "    public static String trimToEmpty(String str) {\n        return str == null ? EMPTY : str.trim();\n    }"
+    },
+    {
+      "name": "strip",
+      "signature": "strip(String str)",
+      "code": "    public static String strip(String str) {\n        return strip(str, null);\n    }"
+    },
+    {
+      "name": "stripToNull",
+      "signature": "stripToNull(String str)",
+      "code": "    public static String stripToNull(String str) {\n        if (str == null) {\n            return null;\n        }\n        str = strip(str, null);\n        return str.length() == 0 ? null : str;\n    }"
+    },
+    {
+      "name": "stripToEmpty",
+      "signature": "stripToEmpty(String str)",
+      "code": "    public static String stripToEmpty(String str) {\n        return str == null ? EMPTY : strip(str, null);\n    }"
+    },
+    {
+      "name": "strip",
+      "signature": "strip(String str, String stripChars)",
+      "code": "    public static String strip(String str, String stripChars) {\n        if (isEmpty(str)) {\n            return str;\n        }\n        str = stripStart(str, stripChars);\n        return stripEnd(str, stripChars);\n    }"
+    },
+    {
+      "name": "stripStart",
+      "signature": "stripStart(String str, String stripChars)",
+      "code": "    public static String stripStart(String str, String stripChars) {\n        int strLen;\n        if (str == null || (strLen = str.length()) == 0) {\n            return str;\n        }\n        int start = 0;\n        if (stripChars == null) {\n            while ((start != strLen) && Character.isWhitespace(str.charAt(start))) {\n                start++;\n            }\n        } else if (stripChars.length() == 0) {\n            return str;\n        } else {\n            while ((start != strLen) && (stripChars.indexOf(str.charAt(start)) != INDEX_NOT_FOUND)) {\n                start++;\n            }\n        }\n        return str.substring(start);\n    }"
+    },
+    {
+      "name": "stripEnd",
+      "signature": "stripEnd(String str, String stripChars)",
+      "code": "    public static String stripEnd(String str, String stripChars) {\n        int end;\n        if (str == null || (end = str.length()) == 0) {\n            return str;\n        }\n\n        if (stripChars == null) {\n            while ((end != 0) && Character.isWhitespace(str.charAt(end - 1))) {\n                end--;\n            }\n        } else if (stripChars.length() == 0) {\n            return str;\n        } else {\n            while ((end != 0) && (stripChars.indexOf(str.charAt(end - 1)) != INDEX_NOT_FOUND)) {\n                end--;\n            }\n        }\n        return str.substring(0, end);\n    }"
+    },
+    {
+      "name": "stripAll",
+      "signature": "stripAll(String strs)",
+      "code": "    public static String[] stripAll(String... strs) {\n        return stripAll(strs, null);\n    }"
+    },
+    {
+      "name": "stripAll",
+      "signature": "stripAll(String strs, String stripChars)",
+      "code": "    public static String[] stripAll(String[] strs, String stripChars) {\n        int strsLen;\n        if (strs == null || (strsLen = strs.length) == 0) {\n            return strs;\n        }\n        String[] newArr = new String[strsLen];\n        for (int i = 0; i < strsLen; i++) {\n            newArr[i] = strip(strs[i], stripChars);\n        }\n        return newArr;\n    }"
+    },
+    {
+      "name": "stripAccents",
+      "signature": "stripAccents(String input)",
+      "code": "    public static String stripAccents(String input) {\n        if(input == null) {\n            return null;\n        }\n        try {\n            String result = null;\n            if (java6Available) {\n                result = removeAccentsJava6(input);\n            } else if (sunAvailable) {\n                result = removeAccentsSUN(input);\n            } else {\n                throw new UnsupportedOperationException(\n                    \"The stripAccents(CharSequence) method requires at least Java 1.6 or a Sun JVM\");\n            }\n            // Note that none of the above methods correctly remove ligatures...\n            return result;\n        } catch(IllegalArgumentException iae) {\n            throw new RuntimeException(\"IllegalArgumentException occurred\", iae);\n        } catch(IllegalAccessException iae) {\n            throw new RuntimeException(\"IllegalAccessException occurred\", iae);\n        } catch(InvocationTargetException ite) {\n            throw new RuntimeException(\"InvocationTargetException occurred\", ite);\n        } catch(SecurityException se) {\n            throw new RuntimeException(\"SecurityException occurred\", se);\n        }\n    }"
+    },
+    {
+      "name": "removeAccentsJava6",
+      "signature": "removeAccentsJava6(CharSequence text)",
+      "code": "    private static String removeAccentsJava6(CharSequence text)\n        throws IllegalAccessException, InvocationTargetException {\n        /*\n        String decomposed = java.text.Normalizer.normalize(CharSequence, Normalizer.Form.NFD);\n        return java6Pattern.matcher(decomposed).replaceAll(\"\");//$NON-NLS-1$\n        */\n        if (!java6Available || java6NormalizerFormNFD == null) {\n            throw new IllegalStateException(\"java.text.Normalizer is not available\");\n        }\n        String result;\n        result = (String) java6NormalizeMethod.invoke(null, new Object[] {text, java6NormalizerFormNFD});\n        result = java6Pattern.matcher(result).replaceAll(\"\");//$NON-NLS-1$\n        return result;\n    }"
+    },
+    {
+      "name": "removeAccentsSUN",
+      "signature": "removeAccentsSUN(CharSequence text)",
+      "code": "    private static String removeAccentsSUN(CharSequence text)\n        throws IllegalAccessException, InvocationTargetException {\n        /*\n        String decomposed = sun.text.Normalizer.decompose(text, false, 0);\n        return sunPattern.matcher(decomposed).replaceAll(\"\");//$NON-NLS-1$\n        */\n        if (! sunAvailable) {\n            throw new IllegalStateException(\"sun.text.Normalizer is not available\");\n        }\n        String result;\n        result = (String) sunDecomposeMethod.invoke(null, new Object[] {text, Boolean.FALSE, Integer.valueOf(0)});\n        result = sunPattern.matcher(result).replaceAll(\"\");//$NON-NLS-1$\n        return result;\n    }"
+    },
+    {
+      "name": "equals",
+      "signature": "equals(CharSequence cs1, CharSequence cs2)",
+      "code": "    public static boolean equals(CharSequence cs1, CharSequence cs2) {\n        return cs1 == null ? cs2 == null : cs1.equals(cs2);\n    }"
+    },
+    {
+      "name": "equalsIgnoreCase",
+      "signature": "equalsIgnoreCase(CharSequence str1, CharSequence str2)",
+      "code": "    public static boolean equalsIgnoreCase(CharSequence str1, CharSequence str2) {\n        if (str1 == null || str2 == null) {\n            return str1 == str2;\n        } else {\n            return CharSequenceUtils.regionMatches(str1, true, 0, str2, 0, Math.max(str1.length(), str2.length()));\n        }\n    }"
+    },
+    {
+      "name": "indexOf",
+      "signature": "indexOf(CharSequence seq, int searchChar)",
+      "code": "    public static int indexOf(CharSequence seq, int searchChar) {\n        if (isEmpty(seq)) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.indexOf(seq, searchChar, 0);\n    }"
+    },
+    {
+      "name": "indexOf",
+      "signature": "indexOf(CharSequence seq, int searchChar, int startPos)",
+      "code": "    public static int indexOf(CharSequence seq, int searchChar, int startPos) {\n        if (isEmpty(seq)) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.indexOf(seq, searchChar, startPos);\n    }"
+    },
+    {
+      "name": "indexOf",
+      "signature": "indexOf(CharSequence seq, CharSequence searchSeq)",
+      "code": "    public static int indexOf(CharSequence seq, CharSequence searchSeq) {\n        if (seq == null || searchSeq == null) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.indexOf(seq, searchSeq, 0);\n    }"
+    },
+    {
+      "name": "indexOf",
+      "signature": "indexOf(CharSequence seq, CharSequence searchSeq, int startPos)",
+      "code": "    public static int indexOf(CharSequence seq, CharSequence searchSeq, int startPos) {\n        if (seq == null || searchSeq == null) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.indexOf(seq, searchSeq, startPos);\n    }"
+    },
+    {
+      "name": "ordinalIndexOf",
+      "signature": "ordinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal)",
+      "code": "    public static int ordinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal) {\n        return ordinalIndexOf(str, searchStr, ordinal, false);\n    }"
+    },
+    {
+      "name": "ordinalIndexOf",
+      "signature": "ordinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal, boolean lastIndex)",
+      "code": "    private static int ordinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal, boolean lastIndex) {\n        if (str == null || searchStr == null || ordinal <= 0) {\n            return INDEX_NOT_FOUND;\n        }\n        if (searchStr.length() == 0) {\n            return lastIndex ? str.length() : 0;\n        }\n        int found = 0;\n        int index = lastIndex ? str.length() : INDEX_NOT_FOUND;\n        do {\n            if (lastIndex) {\n                index = CharSequenceUtils.lastIndexOf(str, searchStr, index - 1);\n            } else {\n                index = CharSequenceUtils.indexOf(str, searchStr, index + 1);\n            }\n            if (index < 0) {\n                return index;\n            }\n            found++;\n        } while (found < ordinal);\n        return index;\n    }"
+    },
+    {
+      "name": "indexOfIgnoreCase",
+      "signature": "indexOfIgnoreCase(CharSequence str, CharSequence searchStr)",
+      "code": "    public static int indexOfIgnoreCase(CharSequence str, CharSequence searchStr) {\n        return indexOfIgnoreCase(str, searchStr, 0);\n    }"
+    },
+    {
+      "name": "indexOfIgnoreCase",
+      "signature": "indexOfIgnoreCase(CharSequence str, CharSequence searchStr, int startPos)",
+      "code": "    public static int indexOfIgnoreCase(CharSequence str, CharSequence searchStr, int startPos) {\n        if (str == null || searchStr == null) {\n            return INDEX_NOT_FOUND;\n        }\n        if (startPos < 0) {\n            startPos = 0;\n        }\n        int endLimit = (str.length() - searchStr.length()) + 1;\n        if (startPos > endLimit) {\n            return INDEX_NOT_FOUND;\n        }\n        if (searchStr.length() == 0) {\n            return startPos;\n        }\n        for (int i = startPos; i < endLimit; i++) {\n            if (CharSequenceUtils.regionMatches(str, true, i, searchStr, 0, searchStr.length())) {\n                return i;\n            }\n        }\n        return INDEX_NOT_FOUND;\n    }"
+    },
+    {
+      "name": "lastIndexOf",
+      "signature": "lastIndexOf(CharSequence seq, int searchChar)",
+      "code": "    public static int lastIndexOf(CharSequence seq, int searchChar) {\n        if (isEmpty(seq)) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.lastIndexOf(seq, searchChar, seq.length());\n    }"
+    },
+    {
+      "name": "lastIndexOf",
+      "signature": "lastIndexOf(CharSequence seq, int searchChar, int startPos)",
+      "code": "    public static int lastIndexOf(CharSequence seq, int searchChar, int startPos) {\n        if (isEmpty(seq)) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.lastIndexOf(seq, searchChar, startPos);\n    }"
+    },
+    {
+      "name": "lastIndexOf",
+      "signature": "lastIndexOf(CharSequence seq, CharSequence searchSeq)",
+      "code": "    public static int lastIndexOf(CharSequence seq, CharSequence searchSeq) {\n        if (seq == null || searchSeq == null) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.lastIndexOf(seq, searchSeq, seq.length());\n    }"
+    },
+    {
+      "name": "lastOrdinalIndexOf",
+      "signature": "lastOrdinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal)",
+      "code": "    public static int lastOrdinalIndexOf(CharSequence str, CharSequence searchStr, int ordinal) {\n        return ordinalIndexOf(str, searchStr, ordinal, true);\n    }"
+    },
+    {
+      "name": "lastIndexOf",
+      "signature": "lastIndexOf(CharSequence seq, CharSequence searchSeq, int startPos)",
+      "code": "    public static int lastIndexOf(CharSequence seq, CharSequence searchSeq, int startPos) {\n        if (seq == null || searchSeq == null) {\n            return INDEX_NOT_FOUND;\n        }\n        return CharSequenceUtils.lastIndexOf(seq, searchSeq, startPos);\n    }"
+    },
+    {
+      "name": "lastIndexOfIgnoreCase",
+      "signature": "lastIndexOfIgnoreCase(CharSequence str, CharSequence searchStr)",
+      "code": "    public static int lastIndexOfIgnoreCase(CharSequence str, CharSequence searchStr) {\n        if (str == null || searchStr == null) {\n            return INDEX_NOT_FOUND;\n        }\n        return lastIndexOfIgnoreCase(str, searchStr, str.length());\n    }"
+    },
+    {
+      "name": "lastIndexOfIgnoreCase",
+      "signature": "lastIndexOfIgnoreCase(CharSequence str, CharSequence searchStr, int startPos)",
+      "code": "    public static int lastIndexOfIgnoreCase(CharSequence str, CharSequence searchStr, int startPos) {\n        if (str == null || searchStr == null) {\n            return INDEX_NOT_FOUND;\n        }\n        if (startPos > (str.length() - searchStr.length())) {\n            startPos = str.length() - searchStr.length();\n        }\n        if (startPos < 0) {\n            return INDEX_NOT_FOUND;\n        }\n        if (searchStr.length() == 0) {\n            return startPos;\n        }\n\n        for (int i = startPos; i >= 0; i--) {\n            if (CharSequenceUtils.regionMatches(str, true, i, searchStr, 0, searchStr.length())) {\n                return i;\n            }\n        }\n        return INDEX_NOT_FOUND;\n    }"
+    },
+    {
+      "name": "contains",
+      "signature": "contains(CharSequence seq, int searchChar)",
+      "code": "    public static boolean contains(CharSequence seq, int searchChar) {\n        if (isEmpty(seq)) {\n            return false;\n        }\n        return CharSequenceUtils.indexOf(seq, searchChar, 0) >= 0;\n    }"
+    },
+    {
+      "name": "contains",
+      "signature": "contains(CharSequence seq, CharSequence searchSeq)",
+      "code": "    public static boolean contains(CharSequence seq, CharSequence searchSeq) {\n        if (seq == null || searchSeq == null) {\n            return false;\n        }\n        return CharSequenceUtils.indexOf(seq, searchSeq, 0) >= 0;\n    }"
+    },
+    {
+      "name": "containsIgnoreCase",
+      "signature": "containsIgnoreCase(CharSequence str, CharSequence searchStr)",
+      "code": "    public static boolean containsIgnoreCase(CharSequence str, CharSequence searchStr) {\n        if (str == null || searchStr == null) {\n            return false;\n        }\n        int len = searchStr.length();\n        int max = str.length() - len;\n        for (int i = 0; i <= max; i++) {\n            if (CharSequenceUtils.regionMatches(str, true, i, searchStr, 0, len)) {\n                return true;\n            }\n        }\n        return false;\n    }"
+    },
+    {
+      "name": "containsWhitespace",
+      "signature": "containsWhitespace(CharSequence seq)",
+      "code": "    public static boolean containsWhitespace(CharSequence seq) {\n        if (isEmpty(seq)) {\n            return false;\n        }\n        int strLen = seq.length();\n        for (int i = 0; i < strLen; i++) {\n            if (Character.isWhitespace(seq.charAt(i))) {\n                return true;\n            }\n        }\n        return false;\n    }"
+    },
+    {
+      "name": "indexOfAny",
+      "signature": "indexOfAny(CharSequence cs, char searchChars)",
+      "code": "    public static int indexOfAny(CharSequence cs, char... searchChars) {\n        if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n            return INDEX_NOT_FOUND;\n        }\n        int csLen = cs.length();\n        int csLast = csLen - 1;\n        int searchLen = searchChars.length;\n        int searchLast = searchLen - 1;\n        for (int i = 0; i < csLen; i++) {\n            char ch = cs.charAt(i);\n            for (int j = 0; j < searchLen; j++) {\n                if (searchChars[j] == ch) {\n                    if (i < csLast && j < searchLast && Character.isHighSurrogate(ch)) {\n                        // ch is a supplementary character\n                        if (searchChars[j + 1] == cs.charAt(i + 1)) {\n                            return i;\n                        }\n                    } else {\n                        return i;\n                    }\n                }\n            }\n        }\n        return INDEX_NOT_FOUND;\n    }"
+    },
+    {
+      "name": "indexOfAny",
+      "signature": "indexOfAny(CharSequence cs, String searchChars)",
+      "code": "    public static int indexOfAny(CharSequence cs, String searchChars) {\n        if (isEmpty(cs) || isEmpty(searchChars)) {\n            return INDEX_NOT_FOUND;\n        }\n        return indexOfAny(cs, searchChars.toCharArray());\n    }"
+    },
+    {
+      "name": "containsAny",
+      "signature": "containsAny(CharSequence cs, char searchChars)",
+      "code": "    public static boolean containsAny(CharSequence cs, char... searchChars) {\n        if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n            return false;\n        }\n        int csLength = cs.length();\n        int searchLength = searchChars.length;\n        int csLast = csLength - 1;\n        int searchLast = searchLength - 1;\n        for (int i = 0; i < csLength; i++) {\n            char ch = cs.charAt(i);\n            for (int j = 0; j < searchLength; j++) {\n                if (searchChars[j] == ch) {\n                    if (Character.isHighSurrogate(ch)) {\n                        if (j == searchLast) {\n                            // missing low surrogate, fine, like String.indexOf(String)\n                            return true;\n                        }\n                        if (i < csLast && searchChars[j + 1] == cs.charAt(i + 1)) {\n                            return true;\n                        }\n                    } else {\n                        // ch is in the Basic Multilingual Plane\n                        return true;\n                    }\n                }\n            }\n        }\n        return false;\n    }"
+    },
+    {
+      "name": "containsAny",
+      "signature": "containsAny(CharSequence cs, CharSequence searchChars)",
+      "code": "    public static boolean containsAny(CharSequence cs, CharSequence searchChars) {\n        if (searchChars == null) {\n            return false;\n        }\n        return containsAny(cs, CharSequenceUtils.toCharArray(searchChars));\n    }"
+    },
+    {
+      "name": "indexOfAnyBut",
+      "signature": "indexOfAnyBut(CharSequence cs, char searchChars)",
+      "code": "    public static int indexOfAnyBut(CharSequence cs, char... searchChars) {\n        if (isEmpty(cs) || ArrayUtils.isEmpty(searchChars)) {\n            return INDEX_NOT_FOUND;\n        }\n        int csLen = cs.length();\n        int csLast = csLen - 1;\n        int searchLen = searchChars.length;\n        int searchLast = searchLen - 1;\n        outer:\n        for (int i = 0; i < csLen; i++) {\n            char ch = cs.charAt(i);\n            for (int j = 0; j < searchLen; j++) {\n                if (searchChars[j] == ch) {\n                    if (i < csLast && j < searchLast && Character.isHighSurrogate(ch)) {\n                        if (searchChars[j + 1] == cs.charAt(i + 1)) {\n                            continue outer;\n                        }\n                    } else {\n                        continue outer;\n                    }\n                }\n            }\n            return i;\n        }\n        return INDEX_NOT_FOUND;\n    }"
+    },
+    {
+      "name": "indexOfAnyBut",
+      "signature": "indexOfAnyBut(CharSequence seq, CharSequence searchChars)",
+      "code": "    public static int indexOfAnyBut(CharSequence seq, CharSequence searchChars) {\n        if (isEmpty(seq) || isEmpty(searchChars)) {\n            return INDEX_NOT_FOUND;\n        }\n        int strLen = seq.length();\n        for (int i = 0; i < strLen; i++) {\n            char ch = seq.charAt(i);\n            boolean chFound = CharSequenceUtils.indexOf(searchChars, ch, 0) >= 0;\n            if (i + 1 < strLen && Character.isHighSurrogate(ch)) {\n                char ch2 = seq.charAt(i + 1);\n                if (chFound && CharSequenceUtils.indexOf(searchChars, ch2, 0) < 0) {\n                    return i;\n                }\n            } else {\n                if (!chFound) {\n                    return i;\n                }\n            }\n        }\n        return INDEX_NOT_FOUND;\n    }"
+    },
+    {
+      "name": "containsOnly",
+      "signature": "containsOnly(CharSequence cs, char valid)",
+      "code": "    public static boolean containsOnly(CharSequence cs, char... valid) {\n        // All these pre-checks are to maintain API with an older version\n        if (valid == null || cs == null) {\n            return false;\n        }\n        if (cs.length() == 0) {\n            return true;\n        }\n        if (valid.length == 0) {\n            return false;\n        }\n        return indexOfAnyBut(cs, valid) == INDEX_NOT_FOUND;\n    }"
+    },
+    {
+      "name": "containsOnly",
+      "signature": "containsOnly(CharSequence cs, String validChars)",
+      "code": "    public static boolean containsOnly(CharSequence cs, String validChars) {\n        if (cs == null || validChars == null) {\n            return false;\n        }\n        return containsOnly(cs, validChars.toCharArray());\n    }"
+    },
+    {
+      "name": "containsNone",
+      "signature": "containsNone(CharSequence cs, char searchChars)",
+      "code": "    public static boolean containsNone(CharSequence cs, char... searchChars) {\n        if (cs == null || searchChars == null) {\n            return true;\n        }\n        int csLen = cs.length();\n        int csLast = csLen - 1;\n        int searchLen = searchChars.length;\n        int searchLast = searchLen - 1;\n        for (int i = 0; i < csLen; i++) {\n            char ch = cs.charAt(i);\n            for (int j = 0; j < searchLen; j++) {\n                if (searchChars[j] == ch) {\n                    if (Character.isHighSurrogate(ch)) {\n                        if (j == searchLast) {\n                            // missing low surrogate, fine, like String.indexOf(String)\n                            return false;\n                        }\n                        if (i < csLast && searchChars[j + 1] == cs.charAt(i + 1)) {\n                            return false;\n                        }\n                    } else {\n                        // ch is in the Basic Multilingual Plane\n                        return false;\n                    }\n                }\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "containsNone",
+      "signature": "containsNone(CharSequence cs, String invalidChars)",
+      "code": "    public static boolean containsNone(CharSequence cs, String invalidChars) {\n        if (cs == null || invalidChars == null) {\n            return true;\n        }\n        return containsNone(cs, invalidChars.toCharArray());\n    }"
+    },
+    {
+      "name": "indexOfAny",
+      "signature": "indexOfAny(CharSequence str, CharSequence searchStrs)",
+      "code": "    public static int indexOfAny(CharSequence str, CharSequence... searchStrs) {\n        if (str == null || searchStrs == null) {\n            return INDEX_NOT_FOUND;\n        }\n        int sz = searchStrs.length;\n\n        // String's can't have a MAX_VALUEth index.\n        int ret = Integer.MAX_VALUE;\n\n        int tmp = 0;\n        for (int i = 0; i < sz; i++) {\n            CharSequence search = searchStrs[i];\n            if (search == null) {\n                continue;\n            }\n            tmp = CharSequenceUtils.indexOf(str, search, 0);\n            if (tmp == INDEX_NOT_FOUND) {\n                continue;\n            }\n\n            if (tmp < ret) {\n                ret = tmp;\n            }\n        }\n\n        return (ret == Integer.MAX_VALUE) ? INDEX_NOT_FOUND : ret;\n    }"
+    },
+    {
+      "name": "lastIndexOfAny",
+      "signature": "lastIndexOfAny(CharSequence str, CharSequence searchStrs)",
+      "code": "    public static int lastIndexOfAny(CharSequence str, CharSequence... searchStrs) {\n        if (str == null || searchStrs == null) {\n            return INDEX_NOT_FOUND;\n        }\n        int sz = searchStrs.length;\n        int ret = INDEX_NOT_FOUND;\n        int tmp = 0;\n        for (int i = 0; i < sz; i++) {\n            CharSequence search = searchStrs[i];\n            if (search == null) {\n                continue;\n            }\n            tmp = CharSequenceUtils.lastIndexOf(str, search, str.length());\n            if (tmp > ret) {\n                ret = tmp;\n            }\n        }\n        return ret;\n    }"
+    },
+    {
+      "name": "substring",
+      "signature": "substring(String str, int start)",
+      "code": "    public static String substring(String str, int start) {\n        if (str == null) {\n            return null;\n        }\n\n        // handle negatives, which means last n characters\n        if (start < 0) {\n            start = str.length() + start; // remember start is negative\n        }\n\n        if (start < 0) {\n            start = 0;\n        }\n        if (start > str.length()) {\n            return EMPTY;\n        }\n\n        return str.substring(start);\n    }"
+    },
+    {
+      "name": "substring",
+      "signature": "substring(String str, int start, int end)",
+      "code": "    public static String substring(String str, int start, int end) {\n        if (str == null) {\n            return null;\n        }\n\n        // handle negatives\n        if (end < 0) {\n            end = str.length() + end; // remember end is negative\n        }\n        if (start < 0) {\n            start = str.length() + start; // remember start is negative\n        }\n\n        // check length next\n        if (end > str.length()) {\n            end = str.length();\n        }\n\n        // if start is greater than end, return \"\"\n        if (start > end) {\n            return EMPTY;\n        }\n\n        if (start < 0) {\n            start = 0;\n        }\n        if (end < 0) {\n            end = 0;\n        }\n\n        return str.substring(start, end);\n    }"
+    },
+    {
+      "name": "left",
+      "signature": "left(String str, int len)",
+      "code": "    public static String left(String str, int len) {\n        if (str == null) {\n            return null;\n        }\n        if (len < 0) {\n            return EMPTY;\n        }\n        if (str.length() <= len) {\n            return str;\n        }\n        return str.substring(0, len);\n    }"
+    },
+    {
+      "name": "right",
+      "signature": "right(String str, int len)",
+      "code": "    public static String right(String str, int len) {\n        if (str == null) {\n            return null;\n        }\n        if (len < 0) {\n            return EMPTY;\n        }\n        if (str.length() <= len) {\n            return str;\n        }\n        return str.substring(str.length() - len);\n    }"
+    },
+    {
+      "name": "mid",
+      "signature": "mid(String str, int pos, int len)",
+      "code": "    public static String mid(String str, int pos, int len) {\n        if (str == null) {\n            return null;\n        }\n        if (len < 0 || pos > str.length()) {\n            return EMPTY;\n        }\n        if (pos < 0) {\n            pos = 0;\n        }\n        if (str.length() <= (pos + len)) {\n            return str.substring(pos);\n        }\n        return str.substring(pos, pos + len);\n    }"
+    },
+    {
+      "name": "substringBefore",
+      "signature": "substringBefore(String str, String separator)",
+      "code": "    public static String substringBefore(String str, String separator) {\n        if (isEmpty(str) || separator == null) {\n            return str;\n        }\n        if (separator.length() == 0) {\n            return EMPTY;\n        }\n        int pos = str.indexOf(separator);\n        if (pos == INDEX_NOT_FOUND) {\n            return str;\n        }\n        return str.substring(0, pos);\n    }"
+    },
+    {
+      "name": "substringAfter",
+      "signature": "substringAfter(String str, String separator)",
+      "code": "    public static String substringAfter(String str, String separator) {\n        if (isEmpty(str)) {\n            return str;\n        }\n        if (separator == null) {\n            return EMPTY;\n        }\n        int pos = str.indexOf(separator);\n        if (pos == INDEX_NOT_FOUND) {\n            return EMPTY;\n        }\n        return str.substring(pos + separator.length());\n    }"
+    },
+    {
+      "name": "substringBeforeLast",
+      "signature": "substringBeforeLast(String str, String separator)",
+      "code": "    public static String substringBeforeLast(String str, String separator) {\n        if (isEmpty(str) || isEmpty(separator)) {\n            return str;\n        }\n        int pos = str.lastIndexOf(separator);\n        if (pos == INDEX_NOT_FOUND) {\n            return str;\n        }\n        return str.substring(0, pos);\n    }"
+    },
+    {
+      "name": "substringAfterLast",
+      "signature": "substringAfterLast(String str, String separator)",
+      "code": "    public static String substringAfterLast(String str, String separator) {\n        if (isEmpty(str)) {\n            return str;\n        }\n        if (isEmpty(separator)) {\n            return EMPTY;\n        }\n        int pos = str.lastIndexOf(separator);\n        if (pos == INDEX_NOT_FOUND || pos == (str.length() - separator.length())) {\n            return EMPTY;\n        }\n        return str.substring(pos + separator.length());\n    }"
+    },
+    {
+      "name": "substringBetween",
+      "signature": "substringBetween(String str, String tag)",
+      "code": "    public static String substringBetween(String str, String tag) {\n        return substringBetween(str, tag, tag);\n    }"
+    },
+    {
+      "name": "substringBetween",
+      "signature": "substringBetween(String str, String open, String close)",
+      "code": "    public static String substringBetween(String str, String open, String close) {\n        if (str == null || open == null || close == null) {\n            return null;\n        }\n        int start = str.indexOf(open);\n        if (start != INDEX_NOT_FOUND) {\n            int end = str.indexOf(close, start + open.length());\n            if (end != INDEX_NOT_FOUND) {\n                return str.substring(start + open.length(), end);\n            }\n        }\n        return null;\n    }"
+    },
+    {
+      "name": "substringsBetween",
+      "signature": "substringsBetween(String str, String open, String close)",
+      "code": "    public static String[] substringsBetween(String str, String open, String close) {\n        if (str == null || isEmpty(open) || isEmpty(close)) {\n            return null;\n        }\n        int strLen = str.length();\n        if (strLen == 0) {\n            return ArrayUtils.EMPTY_STRING_ARRAY;\n        }\n        int closeLen = close.length();\n        int openLen = open.length();\n        List<String> list = new ArrayList<String>();\n        int pos = 0;\n        while (pos < (strLen - closeLen)) {\n            int start = str.indexOf(open, pos);\n            if (start < 0) {\n                break;\n            }\n            start += openLen;\n            int end = str.indexOf(close, start);\n            if (end < 0) {\n                break;\n            }\n            list.add(str.substring(start, end));\n            pos = end + closeLen;\n        }\n        if (list.isEmpty()) {\n            return null;\n        }\n        return list.toArray(new String [list.size()]);\n    }"
+    },
+    {
+      "name": "split",
+      "signature": "split(String str)",
+      "code": "    public static String[] split(String str) {\n        return split(str, null, -1);\n    }"
+    },
+    {
+      "name": "split",
+      "signature": "split(String str, char separatorChar)",
+      "code": "    public static String[] split(String str, char separatorChar) {\n        return splitWorker(str, separatorChar, false);\n    }"
+    },
+    {
+      "name": "split",
+      "signature": "split(String str, String separatorChars)",
+      "code": "    public static String[] split(String str, String separatorChars) {\n        return splitWorker(str, separatorChars, -1, false);\n    }"
+    },
+    {
+      "name": "split",
+      "signature": "split(String str, String separatorChars, int max)",
+      "code": "    public static String[] split(String str, String separatorChars, int max) {\n        return splitWorker(str, separatorChars, max, false);\n    }"
+    },
+    {
+      "name": "splitByWholeSeparator",
+      "signature": "splitByWholeSeparator(String str, String separator)",
+      "code": "    public static String[] splitByWholeSeparator(String str, String separator) {\n        return splitByWholeSeparatorWorker( str, separator, -1, false ) ;\n    }"
+    },
+    {
+      "name": "splitByWholeSeparator",
+      "signature": "splitByWholeSeparator(String str, String separator, int max)",
+      "code": "    public static String[] splitByWholeSeparator( String str, String separator, int max ) {\n        return splitByWholeSeparatorWorker(str, separator, max, false);\n    }"
+    },
+    {
+      "name": "splitByWholeSeparatorPreserveAllTokens",
+      "signature": "splitByWholeSeparatorPreserveAllTokens(String str, String separator)",
+      "code": "    public static String[] splitByWholeSeparatorPreserveAllTokens(String str, String separator) {\n        return splitByWholeSeparatorWorker(str, separator, -1, true);\n    }"
+    },
+    {
+      "name": "splitByWholeSeparatorPreserveAllTokens",
+      "signature": "splitByWholeSeparatorPreserveAllTokens(String str, String separator, int max)",
+      "code": "    public static String[] splitByWholeSeparatorPreserveAllTokens(String str, String separator, int max) {\n        return splitByWholeSeparatorWorker(str, separator, max, true);\n    }"
+    },
+    {
+      "name": "splitByWholeSeparatorWorker",
+      "signature": "splitByWholeSeparatorWorker(String str, String separator, int max, boolean preserveAllTokens)",
+      "code": "    private static String[] splitByWholeSeparatorWorker(\n            String str, String separator, int max, boolean preserveAllTokens) {\n        if (str == null) {\n            return null;\n        }\n\n        int len = str.length();\n\n        if (len == 0) {\n            return ArrayUtils.EMPTY_STRING_ARRAY;\n        }\n\n        if ((separator == null) || (EMPTY.equals(separator))) {\n            // Split on whitespace.\n            return splitWorker(str, null, max, preserveAllTokens);\n        }\n\n        int separatorLength = separator.length();\n\n        ArrayList<String> substrings = new ArrayList<String>();\n        int numberOfSubstrings = 0;\n        int beg = 0;\n        int end = 0;\n        while (end < len) {\n            end = str.indexOf(separator, beg);\n\n            if (end > -1) {\n                if (end > beg) {\n                    numberOfSubstrings += 1;\n\n                    if (numberOfSubstrings == max) {\n                        end = len;\n                        substrings.add(str.substring(beg));\n                    } else {\n                        // The following is OK, because String.substring( beg, end ) excludes\n                        // the character at the position 'end'.\n                        substrings.add(str.substring(beg, end));\n\n                        // Set the starting point for the next search.\n                        // The following is equivalent to beg = end + (separatorLength - 1) + 1,\n                        // which is the right calculation:\n                        beg = end + separatorLength;\n                    }\n                } else {\n                    // We found a consecutive occurrence of the separator, so skip it.\n                    if (preserveAllTokens) {\n                        numberOfSubstrings += 1;\n                        if (numberOfSubstrings == max) {\n                            end = len;\n                            substrings.add(str.substring(beg));\n                        } else {\n                            substrings.add(EMPTY);\n                        }\n                    }\n                    beg = end + separatorLength;\n                }\n            } else {\n                // String.substring( beg ) goes from 'beg' to the end of the String.\n                substrings.add(str.substring(beg));\n                end = len;\n            }\n        }\n\n        return substrings.toArray(new String[substrings.size()]);\n    }"
+    },
+    {
+      "name": "splitPreserveAllTokens",
+      "signature": "splitPreserveAllTokens(String str)",
+      "code": "    public static String[] splitPreserveAllTokens(String str) {\n        return splitWorker(str, null, -1, true);\n    }"
+    },
+    {
+      "name": "splitPreserveAllTokens",
+      "signature": "splitPreserveAllTokens(String str, char separatorChar)",
+      "code": "    public static String[] splitPreserveAllTokens(String str, char separatorChar) {\n        return splitWorker(str, separatorChar, true);\n    }"
+    },
+    {
+      "name": "splitWorker",
+      "signature": "splitWorker(String str, char separatorChar, boolean preserveAllTokens)",
+      "code": "    private static String[] splitWorker(String str, char separatorChar, boolean preserveAllTokens) {\n        // Performance tuned for 2.0 (JDK1.4)\n\n        if (str == null) {\n            return null;\n        }\n        int len = str.length();\n        if (len == 0) {\n            return ArrayUtils.EMPTY_STRING_ARRAY;\n        }\n        List<String> list = new ArrayList<String>();\n        int i = 0, start = 0;\n        boolean match = false;\n        boolean lastMatch = false;\n        while (i < len) {\n            if (str.charAt(i) == separatorChar) {\n                if (match || preserveAllTokens) {\n                    list.add(str.substring(start, i));\n                    match = false;\n                    lastMatch = true;\n                }\n                start = ++i;\n                continue;\n            }\n            lastMatch = false;\n            match = true;\n            i++;\n        }\n        if (match || (preserveAllTokens && lastMatch)) {\n            list.add(str.substring(start, i));\n        }\n        return list.toArray(new String[list.size()]);\n    }"
+    },
+    {
+      "name": "splitPreserveAllTokens",
+      "signature": "splitPreserveAllTokens(String str, String separatorChars)",
+      "code": "    public static String[] splitPreserveAllTokens(String str, String separatorChars) {\n        return splitWorker(str, separatorChars, -1, true);\n    }"
+    },
+    {
+      "name": "splitPreserveAllTokens",
+      "signature": "splitPreserveAllTokens(String str, String separatorChars, int max)",
+      "code": "    public static String[] splitPreserveAllTokens(String str, String separatorChars, int max) {\n        return splitWorker(str, separatorChars, max, true);\n    }"
+    },
+    {
+      "name": "splitWorker",
+      "signature": "splitWorker(String str, String separatorChars, int max, boolean preserveAllTokens)",
+      "code": "    private static String[] splitWorker(String str, String separatorChars, int max, boolean preserveAllTokens) {\n        // Performance tuned for 2.0 (JDK1.4)\n        // Direct code is quicker than StringTokenizer.\n        // Also, StringTokenizer uses isSpace() not isWhitespace()\n\n        if (str == null) {\n            return null;\n        }\n        int len = str.length();\n        if (len == 0) {\n            return ArrayUtils.EMPTY_STRING_ARRAY;\n        }\n        List<String> list = new ArrayList<String>();\n        int sizePlus1 = 1;\n        int i = 0, start = 0;\n        boolean match = false;\n        boolean lastMatch = false;\n        if (separatorChars == null) {\n            // Null separator means use whitespace\n            while (i < len) {\n                if (Character.isWhitespace(str.charAt(i))) {\n                    if (match || preserveAllTokens) {\n                        lastMatch = true;\n                        if (sizePlus1++ == max) {\n                            i = len;\n                            lastMatch = false;\n                        }\n                        list.add(str.substring(start, i));\n                        match = false;\n                    }\n                    start = ++i;\n                    continue;\n                }\n                lastMatch = false;\n                match = true;\n                i++;\n            }\n        } else if (separatorChars.length() == 1) {\n            // Optimise 1 character case\n            char sep = separatorChars.charAt(0);\n            while (i < len) {\n                if (str.charAt(i) == sep) {\n                    if (match || preserveAllTokens) {\n                        lastMatch = true;\n                        if (sizePlus1++ == max) {\n                            i = len;\n                            lastMatch = false;\n                        }\n                        list.add(str.substring(start, i));\n                        match = false;\n                    }\n                    start = ++i;\n                    continue;\n                }\n                lastMatch = false;\n                match = true;\n                i++;\n            }\n        } else {\n            // standard case\n            while (i < len) {\n                if (separatorChars.indexOf(str.charAt(i)) >= 0) {\n                    if (match || preserveAllTokens) {\n                        lastMatch = true;\n                        if (sizePlus1++ == max) {\n                            i = len;\n                            lastMatch = false;\n                        }\n                        list.add(str.substring(start, i));\n                        match = false;\n                    }\n                    start = ++i;\n                    continue;\n                }\n                lastMatch = false;\n                match = true;\n                i++;\n            }\n        }\n        if (match || (preserveAllTokens && lastMatch)) {\n            list.add(str.substring(start, i));\n        }\n        return list.toArray(new String[list.size()]);\n    }"
+    },
+    {
+      "name": "splitByCharacterType",
+      "signature": "splitByCharacterType(String str)",
+      "code": "    public static String[] splitByCharacterType(String str) {\n        return splitByCharacterType(str, false);\n    }"
+    },
+    {
+      "name": "splitByCharacterTypeCamelCase",
+      "signature": "splitByCharacterTypeCamelCase(String str)",
+      "code": "    public static String[] splitByCharacterTypeCamelCase(String str) {\n        return splitByCharacterType(str, true);\n    }"
+    },
+    {
+      "name": "splitByCharacterType",
+      "signature": "splitByCharacterType(String str, boolean camelCase)",
+      "code": "    private static String[] splitByCharacterType(String str, boolean camelCase) {\n        if (str == null) {\n            return null;\n        }\n        if (str.length() == 0) {\n            return ArrayUtils.EMPTY_STRING_ARRAY;\n        }\n        char[] c = str.toCharArray();\n        List<String> list = new ArrayList<String>();\n        int tokenStart = 0;\n        int currentType = Character.getType(c[tokenStart]);\n        for (int pos = tokenStart + 1; pos < c.length; pos++) {\n            int type = Character.getType(c[pos]);\n            if (type == currentType) {\n                continue;\n            }\n            if (camelCase && type == Character.LOWERCASE_LETTER && currentType == Character.UPPERCASE_LETTER) {\n                int newTokenStart = pos - 1;\n                if (newTokenStart != tokenStart) {\n                    list.add(new String(c, tokenStart, newTokenStart - tokenStart));\n                    tokenStart = newTokenStart;\n                }\n            } else {\n                list.add(new String(c, tokenStart, pos - tokenStart));\n                tokenStart = pos;\n            }\n            currentType = type;\n        }\n        list.add(new String(c, tokenStart, c.length - tokenStart));\n        return list.toArray(new String[list.size()]);\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(T elements)",
+      "code": "    public static <T> String join(T... elements) {\n        return join(elements, null);\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Object array, char separator)",
+      "code": "    public static String join(Object[] array, char separator) {\n        if (array == null) {\n            return null;\n        }\n\n        return join(array, separator, 0, array.length);\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Object array, char separator, int startIndex, int endIndex)",
+      "code": "    public static String join(Object[] array, char separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n        \n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + 1);\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Object array, String separator)",
+      "code": "    public static String join(Object[] array, String separator) {\n        if (array == null) {\n            return null;\n        }\n        return join(array, separator, 0, array.length);\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Object array, String separator, int startIndex, int endIndex)",
+      "code": "    public static String join(Object[] array, String separator, int startIndex, int endIndex) {\n        if (array == null) {\n            return null;\n        }\n        if (separator == null) {\n            separator = EMPTY;\n        }\n\n        // endIndex - startIndex > 0:   Len = NofStrings *(len(firstString) + len(separator))\n        //           (Assuming that all Strings are roughly equally long)\n        int noOfItems = (endIndex - startIndex);\n        if (noOfItems <= 0) {\n            return EMPTY;\n        }\n\n        StringBuilder buf = new StringBuilder((array[startIndex] == null ? 16 : array[startIndex].toString().length()) + separator.length());\n\n        for (int i = startIndex; i < endIndex; i++) {\n            if (i > startIndex) {\n                buf.append(separator);\n            }\n            if (array[i] != null) {\n                buf.append(array[i]);\n            }\n        }\n        return buf.toString();\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Iterator iterator, char separator)",
+      "code": "    public static String join(Iterator<?> iterator, char separator) {\n\n        // handle null, zero and one elements before building a buffer\n        if (iterator == null) {\n            return null;\n        }\n        if (!iterator.hasNext()) {\n            return EMPTY;\n        }\n        Object first = iterator.next();\n        if (!iterator.hasNext()) {\n            return ObjectUtils.toString(first);\n        }\n\n        // two or more elements\n        StringBuilder buf = new StringBuilder(256); // Java default is 16, probably too small\n        if (first != null) {\n            buf.append(first);\n        }\n\n        while (iterator.hasNext()) {\n            buf.append(separator);\n            Object obj = iterator.next();\n            if (obj != null) {\n                buf.append(obj);\n            }\n        }\n\n        return buf.toString();\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Iterator iterator, String separator)",
+      "code": "    public static String join(Iterator<?> iterator, String separator) {\n\n        // handle null, zero and one elements before building a buffer\n        if (iterator == null) {\n            return null;\n        }\n        if (!iterator.hasNext()) {\n            return EMPTY;\n        }\n        Object first = iterator.next();\n        if (!iterator.hasNext()) {\n            return ObjectUtils.toString(first);\n        }\n\n        // two or more elements\n        StringBuilder buf = new StringBuilder(256); // Java default is 16, probably too small\n        if (first != null) {\n            buf.append(first);\n        }\n\n        while (iterator.hasNext()) {\n            if (separator != null) {\n                buf.append(separator);\n            }\n            Object obj = iterator.next();\n            if (obj != null) {\n                buf.append(obj);\n            }\n        }\n        return buf.toString();\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Iterable iterable, char separator)",
+      "code": "    public static String join(Iterable<?> iterable, char separator) {\n        if (iterable == null) {\n            return null;\n        }\n        return join(iterable.iterator(), separator);\n    }"
+    },
+    {
+      "name": "join",
+      "signature": "join(Iterable iterable, String separator)",
+      "code": "    public static String join(Iterable<?> iterable, String separator) {\n        if (iterable == null) {\n            return null;\n        }\n        return join(iterable.iterator(), separator);\n    }"
+    },
+    {
+      "name": "deleteWhitespace",
+      "signature": "deleteWhitespace(String str)",
+      "code": "    public static String deleteWhitespace(String str) {\n        if (isEmpty(str)) {\n            return str;\n        }\n        int sz = str.length();\n        char[] chs = new char[sz];\n        int count = 0;\n        for (int i = 0; i < sz; i++) {\n            if (!Character.isWhitespace(str.charAt(i))) {\n                chs[count++] = str.charAt(i);\n            }\n        }\n        if (count == sz) {\n            return str;\n        }\n        return new String(chs, 0, count);\n    }"
+    },
+    {
+      "name": "removeStart",
+      "signature": "removeStart(String str, String remove)",
+      "code": "    public static String removeStart(String str, String remove) {\n        if (isEmpty(str) || isEmpty(remove)) {\n            return str;\n        }\n        if (str.startsWith(remove)){\n            return str.substring(remove.length());\n        }\n        return str;\n    }"
+    },
+    {
+      "name": "removeStartIgnoreCase",
+      "signature": "removeStartIgnoreCase(String str, String remove)",
+      "code": "    public static String removeStartIgnoreCase(String str, String remove) {\n        if (isEmpty(str) || isEmpty(remove)) {\n            return str;\n        }\n        if (startsWithIgnoreCase(str, remove)) {\n            return str.substring(remove.length());\n        }\n        return str;\n    }"
+    },
+    {
+      "name": "removeEnd",
+      "signature": "removeEnd(String str, String remove)",
+      "code": "    public static String removeEnd(String str, String remove) {\n        if (isEmpty(str) || isEmpty(remove)) {\n            return str;\n        }\n        if (str.endsWith(remove)) {\n            return str.substring(0, str.length() - remove.length());\n        }\n        return str;\n    }"
+    },
+    {
+      "name": "removeEndIgnoreCase",
+      "signature": "removeEndIgnoreCase(String str, String remove)",
+      "code": "    public static String removeEndIgnoreCase(String str, String remove) {\n        if (isEmpty(str) || isEmpty(remove)) {\n            return str;\n        }\n        if (endsWithIgnoreCase(str, remove)) {\n            return str.substring(0, str.length() - remove.length());\n        }\n        return str;\n    }"
+    },
+    {
+      "name": "remove",
+      "signature": "remove(String str, String remove)",
+      "code": "    public static String remove(String str, String remove) {\n        if (isEmpty(str) || isEmpty(remove)) {\n            return str;\n        }\n        return replace(str, remove, EMPTY, -1);\n    }"
+    },
+    {
+      "name": "remove",
+      "signature": "remove(String str, char remove)",
+      "code": "    public static String remove(String str, char remove) {\n        if (isEmpty(str) || str.indexOf(remove) == INDEX_NOT_FOUND) {\n            return str;\n        }\n        char[] chars = str.toCharArray();\n        int pos = 0;\n        for (int i = 0; i < chars.length; i++) {\n            if (chars[i] != remove) {\n                chars[pos++] = chars[i];\n            }\n        }\n        return new String(chars, 0, pos);\n    }"
+    },
+    {
+      "name": "replaceOnce",
+      "signature": "replaceOnce(String text, String searchString, String replacement)",
+      "code": "    public static String replaceOnce(String text, String searchString, String replacement) {\n        return replace(text, searchString, replacement, 1);\n    }"
+    },
+    {
+      "name": "replace",
+      "signature": "replace(String text, String searchString, String replacement)",
+      "code": "    public static String replace(String text, String searchString, String replacement) {\n        return replace(text, searchString, replacement, -1);\n    }"
+    },
+    {
+      "name": "replace",
+      "signature": "replace(String text, String searchString, String replacement, int max)",
+      "code": "    public static String replace(String text, String searchString, String replacement, int max) {\n        if (isEmpty(text) || isEmpty(searchString) || replacement == null || max == 0) {\n            return text;\n        }\n        int start = 0;\n        int end = text.indexOf(searchString, start);\n        if (end == INDEX_NOT_FOUND) {\n            return text;\n        }\n        int replLength = searchString.length();\n        int increase = replacement.length() - replLength;\n        increase = (increase < 0 ? 0 : increase);\n        increase *= (max < 0 ? 16 : (max > 64 ? 64 : max));\n        StringBuilder buf = new StringBuilder(text.length() + increase);\n        while (end != INDEX_NOT_FOUND) {\n            buf.append(text.substring(start, end)).append(replacement);\n            start = end + replLength;\n            if (--max == 0) {\n                break;\n            }\n            end = text.indexOf(searchString, start);\n        }\n        buf.append(text.substring(start));\n        return buf.toString();\n    }"
+    },
+    {
+      "name": "replaceEach",
+      "signature": "replaceEach(String text, String searchList, String replacementList)",
+      "code": "    public static String replaceEach(String text, String[] searchList, String[] replacementList) {\n        return replaceEach(text, searchList, replacementList, false, 0);\n    }"
+    },
+    {
+      "name": "replaceEachRepeatedly",
+      "signature": "replaceEachRepeatedly(String text, String searchList, String replacementList)",
+      "code": "    public static String replaceEachRepeatedly(String text, String[] searchList, String[] replacementList) {\n        // timeToLive should be 0 if not used or nothing to replace, else it's\n        // the length of the replace array\n        int timeToLive = searchList == null ? 0 : searchList.length;\n        return replaceEach(text, searchList, replacementList, true, timeToLive);\n    }"
+    },
+    {
+      "name": "replaceEach",
+      "signature": "replaceEach(String text, String searchList, String replacementList, boolean repeat, int timeToLive)",
+      "code": "    private static String replaceEach(\n            String text, String[] searchList, String[] replacementList, boolean repeat, int timeToLive) {\n\n        // mchyzer Performance note: This creates very few new objects (one major goal)\n        // let me know if there are performance requests, we can create a harness to measure\n\n        if (text == null || text.length() == 0 || searchList == null ||\n                searchList.length == 0 || replacementList == null || replacementList.length == 0) {\n            return text;\n        }\n\n        // if recursing, this shouldnt be less than 0\n        if (timeToLive < 0) {\n            throw new IllegalStateException(\"TimeToLive of \" + timeToLive + \" is less than 0: \" + text);\n        }\n\n        int searchLength = searchList.length;\n        int replacementLength = replacementList.length;\n\n        // make sure lengths are ok, these need to be equal\n        if (searchLength != replacementLength) {\n            throw new IllegalArgumentException(\"Search and Replace array lengths don't match: \"\n                + searchLength\n                + \" vs \"\n                + replacementLength);\n        }\n\n        // keep track of which still have matches\n        boolean[] noMoreMatchesForReplIndex = new boolean[searchLength];\n\n        // index on index that the match was found\n        int textIndex = -1;\n        int replaceIndex = -1;\n        int tempIndex = -1;\n\n        // index of replace array that will replace the search string found\n        // NOTE: logic duplicated below START\n        for (int i = 0; i < searchLength; i++) {\n            if (noMoreMatchesForReplIndex[i] || searchList[i] == null ||\n                    searchList[i].length() == 0 || replacementList[i] == null) {\n                continue;\n            }\n            tempIndex = text.indexOf(searchList[i]);\n\n            // see if we need to keep searching for this\n            if (tempIndex == -1) {\n                noMoreMatchesForReplIndex[i] = true;\n            } else {\n                if (textIndex == -1 || tempIndex < textIndex) {\n                    textIndex = tempIndex;\n                    replaceIndex = i;\n                }\n            }\n        }\n        // NOTE: logic mostly below END\n\n        // no search strings found, we are done\n        if (textIndex == -1) {\n            return text;\n        }\n\n        int start = 0;\n\n        // get a good guess on the size of the result buffer so it doesnt have to double if it goes over a bit\n        int increase = 0;\n\n        // count the replacement text elements that are larger than their corresponding text being replaced\n        for (int i = 0; i < searchList.length; i++) {\n            if (searchList[i] == null || replacementList[i] == null) {\n                continue;\n            }\n            int greater = replacementList[i].length() - searchList[i].length();\n            if (greater > 0) {\n                increase += 3 * greater; // assume 3 matches\n            }\n        }\n        // have upper-bound at 20% increase, then let Java take over\n        increase = Math.min(increase, text.length() / 5);\n\n        StringBuilder buf = new StringBuilder(text.length() + increase);\n\n        while (textIndex != -1) {\n\n            for (int i = start; i < textIndex; i++) {\n                buf.append(text.charAt(i));\n            }\n            buf.append(replacementList[replaceIndex]);\n\n            start = textIndex + searchList[replaceIndex].length();\n\n            textIndex = -1;\n            replaceIndex = -1;\n            tempIndex = -1;\n            // find the next earliest match\n            // NOTE: logic mostly duplicated above START\n            for (int i = 0; i < searchLength; i++) {\n                if (noMoreMatchesForReplIndex[i] || searchList[i] == null ||\n                        searchList[i].length() == 0 || replacementList[i] == null) {\n                    continue;\n                }\n                tempIndex = text.indexOf(searchList[i], start);\n\n                // see if we need to keep searching for this\n                if (tempIndex == -1) {\n                    noMoreMatchesForReplIndex[i] = true;\n                } else {\n                    if (textIndex == -1 || tempIndex < textIndex) {\n                        textIndex = tempIndex;\n                        replaceIndex = i;\n                    }\n                }\n            }\n            // NOTE: logic duplicated above END\n\n        }\n        int textLength = text.length();\n        for (int i = start; i < textLength; i++) {\n            buf.append(text.charAt(i));\n        }\n        String result = buf.toString();\n        if (!repeat) {\n            return result;\n        }\n\n        return replaceEach(result, searchList, replacementList, repeat, timeToLive - 1);\n    }"
+    },
+    {
+      "name": "replaceChars",
+      "signature": "replaceChars(String str, char searchChar, char replaceChar)",
+      "code": "    public static String replaceChars(String str, char searchChar, char replaceChar) {\n        if (str == null) {\n            return null;\n        }\n        return str.replace(searchChar, replaceChar);\n    }"
+    },
+    {
+      "name": "replaceChars",
+      "signature": "replaceChars(String str, String searchChars, String replaceChars)",
+      "code": "    public static String replaceChars(String str, String searchChars, String replaceChars) {\n        if (isEmpty(str) || isEmpty(searchChars)) {\n            return str;\n        }\n        if (replaceChars == null) {\n            replaceChars = EMPTY;\n        }\n        boolean modified = false;\n        int replaceCharsLength = replaceChars.length();\n        int strLength = str.length();\n        StringBuilder buf = new StringBuilder(strLength);\n        for (int i = 0; i < strLength; i++) {\n            char ch = str.charAt(i);\n            int index = searchChars.indexOf(ch);\n            if (index >= 0) {\n                modified = true;\n                if (index < replaceCharsLength) {\n                    buf.append(replaceChars.charAt(index));\n                }\n            } else {\n                buf.append(ch);\n            }\n        }\n        if (modified) {\n            return buf.toString();\n        }\n        return str;\n    }"
+    },
+    {
+      "name": "overlay",
+      "signature": "overlay(String str, String overlay, int start, int end)",
+      "code": "    public static String overlay(String str, String overlay, int start, int end) {\n        if (str == null) {\n            return null;\n        }\n        if (overlay == null) {\n            overlay = EMPTY;\n        }\n        int len = str.length();\n        if (start < 0) {\n            start = 0;\n        }\n        if (start > len) {\n            start = len;\n        }\n        if (end < 0) {\n            end = 0;\n        }\n        if (end > len) {\n            end = len;\n        }\n        if (start > end) {\n            int temp = start;\n            start = end;\n            end = temp;\n        }\n        return new StringBuilder(len + start - end + overlay.length() + 1)\n            .append(str.substring(0, start))\n            .append(overlay)\n            .append(str.substring(end))\n            .toString();\n    }"
+    },
+    {
+      "name": "chomp",
+      "signature": "chomp(String str)",
+      "code": "    public static String chomp(String str) {\n        if (isEmpty(str)) {\n            return str;\n        }\n\n        if (str.length() == 1) {\n            char ch = str.charAt(0);\n            if (ch == CharUtils.CR || ch == CharUtils.LF) {\n                return EMPTY;\n            }\n            return str;\n        }\n\n        int lastIdx = str.length() - 1;\n        char last = str.charAt(lastIdx);\n\n        if (last == CharUtils.LF) {\n            if (str.charAt(lastIdx - 1) == CharUtils.CR) {\n                lastIdx--;\n            }\n        } else if (last != CharUtils.CR) {\n            lastIdx++;\n        }\n        return str.substring(0, lastIdx);\n    }"
+    },
+    {
+      "name": "chomp",
+      "signature": "chomp(String str, String separator)",
+      "code": "    public static String chomp(String str, String separator) {\n        if (isEmpty(str) || separator == null) {\n            return str;\n        }\n        if (str.endsWith(separator)) {\n            return str.substring(0, str.length() - separator.length());\n        }\n        return str;\n    }"
+    },
+    {
+      "name": "chop",
+      "signature": "chop(String str)",
+      "code": "    public static String chop(String str) {\n        if (str == null) {\n            return null;\n        }\n        int strLen = str.length();\n        if (strLen < 2) {\n            return EMPTY;\n        }\n        int lastIdx = strLen - 1;\n        String ret = str.substring(0, lastIdx);\n        char last = str.charAt(lastIdx);\n        if (last == CharUtils.LF) {\n            if (ret.charAt(lastIdx - 1) == CharUtils.CR) {\n                return ret.substring(0, lastIdx - 1);\n            }\n        }\n        return ret;\n    }"
+    },
+    {
+      "name": "repeat",
+      "signature": "repeat(String str, int repeat)",
+      "code": "    public static String repeat(String str, int repeat) {\n        // Performance tuned for 2.0 (JDK1.4)\n\n        if (str == null) {\n            return null;\n        }\n        if (repeat <= 0) {\n            return EMPTY;\n        }\n        int inputLength = str.length();\n        if (repeat == 1 || inputLength == 0) {\n            return str;\n        }\n        if (inputLength == 1 && repeat <= PAD_LIMIT) {\n            return repeat(str.charAt(0), repeat);\n        }\n\n        int outputLength = inputLength * repeat;\n        switch (inputLength) {\n            case 1 :\n                return repeat(str.charAt(0), repeat);\n            case 2 :\n                char ch0 = str.charAt(0);\n                char ch1 = str.charAt(1);\n                char[] output2 = new char[outputLength];\n                for (int i = repeat * 2 - 2; i >= 0; i--, i--) {\n                    output2[i] = ch0;\n                    output2[i + 1] = ch1;\n                }\n                return new String(output2);\n            default :\n                StringBuilder buf = new StringBuilder(outputLength);\n                for (int i = 0; i < repeat; i++) {\n                    buf.append(str);\n                }\n                return buf.toString();\n        }\n    }"
+    },
+    {
+      "name": "repeat",
+      "signature": "repeat(String str, String separator, int repeat)",
+      "code": "    public static String repeat(String str, String separator, int repeat) {\n        if(str == null || separator == null) {\n            return repeat(str, repeat);\n        } else {\n            // given that repeat(String, int) is quite optimized, better to rely on it than try and splice this into it\n            String result = repeat(str + separator, repeat);\n            return removeEnd(result, separator);\n        }\n    }"
+    },
+    {
+      "name": "repeat",
+      "signature": "repeat(char ch, int repeat)",
+      "code": "    public static String repeat(char ch, int repeat) {\n        char[] buf = new char[repeat];\n        for (int i = repeat - 1; i >= 0; i--) {\n            buf[i] = ch;\n        }\n        return new String(buf);\n    }"
+    },
+    {
+      "name": "rightPad",
+      "signature": "rightPad(String str, int size)",
+      "code": "    public static String rightPad(String str, int size) {\n        return rightPad(str, size, ' ');\n    }"
+    },
+    {
+      "name": "rightPad",
+      "signature": "rightPad(String str, int size, char padChar)",
+      "code": "    public static String rightPad(String str, int size, char padChar) {\n        if (str == null) {\n            return null;\n        }\n        int pads = size - str.length();\n        if (pads <= 0) {\n            return str; // returns original String when possible\n        }\n        if (pads > PAD_LIMIT) {\n            return rightPad(str, size, String.valueOf(padChar));\n        }\n        return str.concat(repeat(padChar, pads));\n    }"
+    },
+    {
+      "name": "rightPad",
+      "signature": "rightPad(String str, int size, String padStr)",
+      "code": "    public static String rightPad(String str, int size, String padStr) {\n        if (str == null) {\n            return null;\n        }\n        if (isEmpty(padStr)) {\n            padStr = \" \";\n        }\n        int padLen = padStr.length();\n        int strLen = str.length();\n        int pads = size - strLen;\n        if (pads <= 0) {\n            return str; // returns original String when possible\n        }\n        if (padLen == 1 && pads <= PAD_LIMIT) {\n            return rightPad(str, size, padStr.charAt(0));\n        }\n\n        if (pads == padLen) {\n            return str.concat(padStr);\n        } else if (pads < padLen) {\n            return str.concat(padStr.substring(0, pads));\n        } else {\n            char[] padding = new char[pads];\n            char[] padChars = padStr.toCharArray();\n            for (int i = 0; i < pads; i++) {\n                padding[i] = padChars[i % padLen];\n            }\n            return str.concat(new String(padding));\n        }\n    }"
+    },
+    {
+      "name": "leftPad",
+      "signature": "leftPad(String str, int size)",
+      "code": "    public static String leftPad(String str, int size) {\n        return leftPad(str, size, ' ');\n    }"
+    },
+    {
+      "name": "leftPad",
+      "signature": "leftPad(String str, int size, char padChar)",
+      "code": "    public static String leftPad(String str, int size, char padChar) {\n        if (str == null) {\n            return null;\n        }\n        int pads = size - str.length();\n        if (pads <= 0) {\n            return str; // returns original String when possible\n        }\n        if (pads > PAD_LIMIT) {\n            return leftPad(str, size, String.valueOf(padChar));\n        }\n        return repeat(padChar, pads).concat(str);\n    }"
+    },
+    {
+      "name": "leftPad",
+      "signature": "leftPad(String str, int size, String padStr)",
+      "code": "    public static String leftPad(String str, int size, String padStr) {\n        if (str == null) {\n            return null;\n        }\n        if (isEmpty(padStr)) {\n            padStr = \" \";\n        }\n        int padLen = padStr.length();\n        int strLen = str.length();\n        int pads = size - strLen;\n        if (pads <= 0) {\n            return str; // returns original String when possible\n        }\n        if (padLen == 1 && pads <= PAD_LIMIT) {\n            return leftPad(str, size, padStr.charAt(0));\n        }\n\n        if (pads == padLen) {\n            return padStr.concat(str);\n        } else if (pads < padLen) {\n            return padStr.substring(0, pads).concat(str);\n        } else {\n            char[] padding = new char[pads];\n            char[] padChars = padStr.toCharArray();\n            for (int i = 0; i < pads; i++) {\n                padding[i] = padChars[i % padLen];\n            }\n            return new String(padding).concat(str);\n        }\n    }"
+    },
+    {
+      "name": "length",
+      "signature": "length(CharSequence cs)",
+      "code": "    public static int length(CharSequence cs) {\n        return cs == null ? 0 : cs.length();\n    }"
+    },
+    {
+      "name": "center",
+      "signature": "center(String str, int size)",
+      "code": "    public static String center(String str, int size) {\n        return center(str, size, ' ');\n    }"
+    },
+    {
+      "name": "center",
+      "signature": "center(String str, int size, char padChar)",
+      "code": "    public static String center(String str, int size, char padChar) {\n        if (str == null || size <= 0) {\n            return str;\n        }\n        int strLen = str.length();\n        int pads = size - strLen;\n        if (pads <= 0) {\n            return str;\n        }\n        str = leftPad(str, strLen + pads / 2, padChar);\n        str = rightPad(str, size, padChar);\n        return str;\n    }"
+    },
+    {
+      "name": "center",
+      "signature": "center(String str, int size, String padStr)",
+      "code": "    public static String center(String str, int size, String padStr) {\n        if (str == null || size <= 0) {\n            return str;\n        }\n        if (isEmpty(padStr)) {\n            padStr = \" \";\n        }\n        int strLen = str.length();\n        int pads = size - strLen;\n        if (pads <= 0) {\n            return str;\n        }\n        str = leftPad(str, strLen + pads / 2, padStr);\n        str = rightPad(str, size, padStr);\n        return str;\n    }"
+    },
+    {
+      "name": "upperCase",
+      "signature": "upperCase(String str)",
+      "code": "    public static String upperCase(String str) {\n        if (str == null) {\n            return null;\n        }\n        return str.toUpperCase();\n    }"
+    },
+    {
+      "name": "upperCase",
+      "signature": "upperCase(String str, Locale locale)",
+      "code": "    public static String upperCase(String str, Locale locale) {\n        if (str == null) {\n            return null;\n        }\n        return str.toUpperCase(locale);\n    }"
+    },
+    {
+      "name": "lowerCase",
+      "signature": "lowerCase(String str)",
+      "code": "    public static String lowerCase(String str) {\n        if (str == null) {\n            return null;\n        }\n        return str.toLowerCase();\n    }"
+    },
+    {
+      "name": "lowerCase",
+      "signature": "lowerCase(String str, Locale locale)",
+      "code": "    public static String lowerCase(String str, Locale locale) {\n        if (str == null) {\n            return null;\n        }\n        return str.toLowerCase(locale);\n    }"
+    },
+    {
+      "name": "capitalize",
+      "signature": "capitalize(String str)",
+      "code": "    public static String capitalize(String str) {\n        int strLen;\n        if (str == null || (strLen = str.length()) == 0) {\n            return str;\n        }\n        return new StringBuilder(strLen)\n            .append(Character.toTitleCase(str.charAt(0)))\n            .append(str.substring(1))\n            .toString();\n    }"
+    },
+    {
+      "name": "uncapitalize",
+      "signature": "uncapitalize(String str)",
+      "code": "    public static String uncapitalize(String str) {\n        int strLen;\n        if (str == null || (strLen = str.length()) == 0) {\n            return str;\n        }\n        return new StringBuilder(strLen)\n            .append(Character.toLowerCase(str.charAt(0)))\n            .append(str.substring(1))\n            .toString();\n    }"
+    },
+    {
+      "name": "swapCase",
+      "signature": "swapCase(String str)",
+      "code": "    public static String swapCase(String str) {\n        int strLen;\n        if (str == null || (strLen = str.length()) == 0) {\n            return str;\n        }\n        StringBuilder buffer = new StringBuilder(strLen);\n\n        char ch = 0;\n        for (int i = 0; i < strLen; i++) {\n            ch = str.charAt(i);\n            if (Character.isUpperCase(ch)) {\n                ch = Character.toLowerCase(ch);\n            } else if (Character.isTitleCase(ch)) {\n                ch = Character.toLowerCase(ch);\n            } else if (Character.isLowerCase(ch)) {\n                ch = Character.toUpperCase(ch);\n            }\n            buffer.append(ch);\n        }\n        return buffer.toString();\n    }"
+    },
+    {
+      "name": "countMatches",
+      "signature": "countMatches(CharSequence str, CharSequence sub)",
+      "code": "    public static int countMatches(CharSequence str, CharSequence sub) {\n        if (isEmpty(str) || isEmpty(sub)) {\n            return 0;\n        }\n        int count = 0;\n        int idx = 0;\n        while ((idx = CharSequenceUtils.indexOf(str, sub, idx)) != INDEX_NOT_FOUND) {\n            count++;\n            idx += sub.length();\n        }\n        return count;\n    }"
+    },
+    {
+      "name": "isAlpha",
+      "signature": "isAlpha(CharSequence cs)",
+      "code": "    public static boolean isAlpha(CharSequence cs) {\n        if (cs == null || cs.length() == 0) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if (Character.isLetter(cs.charAt(i)) == false) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isAlphaSpace",
+      "signature": "isAlphaSpace(CharSequence cs)",
+      "code": "    public static boolean isAlphaSpace(CharSequence cs) {\n        if (cs == null) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if ((Character.isLetter(cs.charAt(i)) == false) && (cs.charAt(i) != ' ')) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isAlphanumeric",
+      "signature": "isAlphanumeric(CharSequence cs)",
+      "code": "    public static boolean isAlphanumeric(CharSequence cs) {\n        if (cs == null || cs.length() == 0) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if (Character.isLetterOrDigit(cs.charAt(i)) == false) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isAlphanumericSpace",
+      "signature": "isAlphanumericSpace(CharSequence cs)",
+      "code": "    public static boolean isAlphanumericSpace(CharSequence cs) {\n        if (cs == null) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if ((Character.isLetterOrDigit(cs.charAt(i)) == false) && (cs.charAt(i) != ' ')) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isAsciiPrintable",
+      "signature": "isAsciiPrintable(CharSequence cs)",
+      "code": "    public static boolean isAsciiPrintable(CharSequence cs) {\n        if (cs == null) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if (CharUtils.isAsciiPrintable(cs.charAt(i)) == false) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isNumeric",
+      "signature": "isNumeric(CharSequence cs)",
+      "code": "    public static boolean isNumeric(CharSequence cs) {\n        if (cs == null || cs.length() == 0) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if (Character.isDigit(cs.charAt(i)) == false) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isNumericSpace",
+      "signature": "isNumericSpace(CharSequence cs)",
+      "code": "    public static boolean isNumericSpace(CharSequence cs) {\n        if (cs == null) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if ((Character.isDigit(cs.charAt(i)) == false) && (cs.charAt(i) != ' ')) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isWhitespace",
+      "signature": "isWhitespace(CharSequence cs)",
+      "code": "    public static boolean isWhitespace(CharSequence cs) {\n        if (cs == null) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if ((Character.isWhitespace(cs.charAt(i)) == false)) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isAllLowerCase",
+      "signature": "isAllLowerCase(CharSequence cs)",
+      "code": "    public static boolean isAllLowerCase(CharSequence cs) {\n        if (cs == null || isEmpty(cs)) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if (Character.isLowerCase(cs.charAt(i)) == false) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "isAllUpperCase",
+      "signature": "isAllUpperCase(CharSequence cs)",
+      "code": "    public static boolean isAllUpperCase(CharSequence cs) {\n        if (cs == null || isEmpty(cs)) {\n            return false;\n        }\n        int sz = cs.length();\n        for (int i = 0; i < sz; i++) {\n            if (Character.isUpperCase(cs.charAt(i)) == false) {\n                return false;\n            }\n        }\n        return true;\n    }"
+    },
+    {
+      "name": "defaultString",
+      "signature": "defaultString(String str)",
+      "code": "    public static String defaultString(String str) {\n        return str == null ? EMPTY : str;\n    }"
+    },
+    {
+      "name": "defaultString",
+      "signature": "defaultString(String str, String defaultStr)",
+      "code": "    public static String defaultString(String str, String defaultStr) {\n        return str == null ? defaultStr : str;\n    }"
+    },
+    {
+      "name": "defaultIfBlank",
+      "signature": "defaultIfBlank(T str, T defaultStr)",
+      "code": "    public static <T extends CharSequence> T defaultIfBlank(T str, T defaultStr) {\n        return StringUtils.isBlank(str) ? defaultStr : str;\n    }"
+    },
+    {
+      "name": "defaultIfEmpty",
+      "signature": "defaultIfEmpty(T str, T defaultStr)",
+      "code": "    public static <T extends CharSequence> T defaultIfEmpty(T str, T defaultStr) {\n        return StringUtils.isEmpty(str) ? defaultStr : str;\n    }"
+    },
+    {
+      "name": "reverse",
+      "signature": "reverse(String str)",
+      "code": "    public static String reverse(String str) {\n        if (str == null) {\n            return null;\n        }\n        return new StringBuilder(str).reverse().toString();\n    }"
+    },
+    {
+      "name": "reverseDelimited",
+      "signature": "reverseDelimited(String str, char separatorChar)",
+      "code": "    public static String reverseDelimited(String str, char separatorChar) {\n        if (str == null) {\n            return null;\n        }\n        // could implement manually, but simple way is to reuse other,\n        // probably slower, methods.\n        String[] strs = split(str, separatorChar);\n        ArrayUtils.reverse(strs);\n        return join(strs, separatorChar);\n    }"
+    },
+    {
+      "name": "abbreviate",
+      "signature": "abbreviate(String str, int maxWidth)",
+      "code": "    public static String abbreviate(String str, int maxWidth) {\n        return abbreviate(str, 0, maxWidth);\n    }"
+    },
+    {
+      "name": "abbreviate",
+      "signature": "abbreviate(String str, int offset, int maxWidth)",
+      "code": "    public static String abbreviate(String str, int offset, int maxWidth) {\n        if (str == null) {\n            return null;\n        }\n        if (maxWidth < 4) {\n            throw new IllegalArgumentException(\"Minimum abbreviation width is 4\");\n        }\n        if (str.length() <= maxWidth) {\n            return str;\n        }\n        if (offset > str.length()) {\n            offset = str.length();\n        }\n        if ((str.length() - offset) < (maxWidth - 3)) {\n            offset = str.length() - (maxWidth - 3);\n        }\n        final String abrevMarker = \"...\";\n        if (offset <= 4) {\n            return str.substring(0, maxWidth - 3) + abrevMarker;\n        }\n        if (maxWidth < 7) {\n            throw new IllegalArgumentException(\"Minimum abbreviation width with offset is 7\");\n        }\n        if ((offset + (maxWidth - 3)) < str.length()) {\n            return abrevMarker + abbreviate(str.substring(offset), maxWidth - 3);\n        }\n        return abrevMarker + str.substring(str.length() - (maxWidth - 3));\n    }"
+    },
+    {
+      "name": "abbreviateMiddle",
+      "signature": "abbreviateMiddle(String str, String middle, int length)",
+      "code": "    public static String abbreviateMiddle(String str, String middle, int length) {\n        if (isEmpty(str) || isEmpty(middle)) {\n            return str;\n        }\n\n        if (length >= str.length() || length < (middle.length()+2)) {\n            return str;\n        }\n\n        int targetSting = length-middle.length();\n        int startOffset = targetSting/2+targetSting%2;\n        int endOffset = str.length()-targetSting/2;\n\n        StringBuilder builder = new StringBuilder(length);\n        builder.append(str.substring(0,startOffset));\n        builder.append(middle);\n        builder.append(str.substring(endOffset));\n\n        return builder.toString();\n    }"
+    },
+    {
+      "name": "difference",
+      "signature": "difference(String str1, String str2)",
+      "code": "    public static String difference(String str1, String str2) {\n        if (str1 == null) {\n            return str2;\n        }\n        if (str2 == null) {\n            return str1;\n        }\n        int at = indexOfDifference(str1, str2);\n        if (at == INDEX_NOT_FOUND) {\n            return EMPTY;\n        }\n        return str2.substring(at);\n    }"
+    },
+    {
+      "name": "indexOfDifference",
+      "signature": "indexOfDifference(CharSequence cs1, CharSequence cs2)",
+      "code": "    public static int indexOfDifference(CharSequence cs1, CharSequence cs2) {\n        if (cs1 == cs2) {\n            return INDEX_NOT_FOUND;\n        }\n        if (cs1 == null || cs2 == null) {\n            return 0;\n        }\n        int i;\n        for (i = 0; i < cs1.length() && i < cs2.length(); ++i) {\n            if (cs1.charAt(i) != cs2.charAt(i)) {\n                break;\n            }\n        }\n        if (i < cs2.length() || i < cs1.length()) {\n            return i;\n        }\n        return INDEX_NOT_FOUND;\n    }"
+    },
+    {
+      "name": "indexOfDifference",
+      "signature": "indexOfDifference(CharSequence css)",
+      "code": "    public static int indexOfDifference(CharSequence... css) {\n        if (css == null || css.length <= 1) {\n            return INDEX_NOT_FOUND;\n        }\n        boolean anyStringNull = false;\n        boolean allStringsNull = true;\n        int arrayLen = css.length;\n        int shortestStrLen = Integer.MAX_VALUE;\n        int longestStrLen = 0;\n\n        // find the min and max string lengths; this avoids checking to make\n        // sure we are not exceeding the length of the string each time through\n        // the bottom loop.\n        for (int i = 0; i < arrayLen; i++) {\n            if (css[i] == null) {\n                anyStringNull = true;\n                shortestStrLen = 0;\n            } else {\n                allStringsNull = false;\n                shortestStrLen = Math.min(css[i].length(), shortestStrLen);\n                longestStrLen = Math.max(css[i].length(), longestStrLen);\n            }\n        }\n\n        // handle lists containing all nulls or all empty strings\n        if (allStringsNull || (longestStrLen == 0 && !anyStringNull)) {\n            return INDEX_NOT_FOUND;\n        }\n\n        // handle lists containing some nulls or some empty strings\n        if (shortestStrLen == 0) {\n            return 0;\n        }\n\n        // find the position with the first difference across all strings\n        int firstDiff = -1;\n        for (int stringPos = 0; stringPos < shortestStrLen; stringPos++) {\n            char comparisonChar = css[0].charAt(stringPos);\n            for (int arrayPos = 1; arrayPos < arrayLen; arrayPos++) {\n                if (css[arrayPos].charAt(stringPos) != comparisonChar) {\n                    firstDiff = stringPos;\n                    break;\n                }\n            }\n            if (firstDiff != -1) {\n                break;\n            }\n        }\n\n        if (firstDiff == -1 && shortestStrLen != longestStrLen) {\n            // we compared all of the characters up to the length of the\n            // shortest string and didn't find a match, but the string lengths\n            // vary, so return the length of the shortest string.\n            return shortestStrLen;\n        }\n        return firstDiff;\n    }"
+    },
+    {
+      "name": "getCommonPrefix",
+      "signature": "getCommonPrefix(String strs)",
+      "code": "    public static String getCommonPrefix(String... strs) {\n        if (strs == null || strs.length == 0) {\n            return EMPTY;\n        }\n        int smallestIndexOfDiff = indexOfDifference(strs);\n        if (smallestIndexOfDiff == INDEX_NOT_FOUND) {\n            // all strings were identical\n            if (strs[0] == null) {\n                return EMPTY;\n            }\n            return strs[0];\n        } else if (smallestIndexOfDiff == 0) {\n            // there were no common initial characters\n            return EMPTY;\n        } else {\n            // we found a common initial character sequence\n            return strs[0].substring(0, smallestIndexOfDiff);\n        }\n    }"
+    },
+    {
+      "name": "getLevenshteinDistance",
+      "signature": "getLevenshteinDistance(CharSequence s, CharSequence t)",
+      "code": "    public static int getLevenshteinDistance(CharSequence s, CharSequence t) {\n        if (s == null || t == null) {\n            throw new IllegalArgumentException(\"Strings must not be null\");\n        }\n\n        /*\n           The difference between this impl. and the previous is that, rather\n           than creating and retaining a matrix of size s.length() + 1 by t.length() + 1,\n           we maintain two single-dimensional arrays of length s.length() + 1.  The first, d,\n           is the 'current working' distance array that maintains the newest distance cost\n           counts as we iterate through the characters of String s.  Each time we increment\n           the index of String t we are comparing, d is copied to p, the second int[].  Doing so\n           allows us to retain the previous cost counts as required by the algorithm (taking\n           the minimum of the cost count to the left, up one, and diagonally up and to the left\n           of the current cost count being calculated).  (Note that the arrays aren't really\n           copied anymore, just switched...this is clearly much better than cloning an array\n           or doing a System.arraycopy() each time  through the outer loop.)\n\n           Effectively, the difference between the two implementations is this one does not\n           cause an out of memory condition when calculating the LD over two very large strings.\n         */\n\n        int n = s.length(); // length of s\n        int m = t.length(); // length of t\n\n        if (n == 0) {\n            return m;\n        } else if (m == 0) {\n            return n;\n        }\n\n        if (n > m) {\n            // swap the input strings to consume less memory\n            CharSequence tmp = s;\n            s = t;\n            t = tmp;\n            n = m;\n            m = t.length();\n        }\n\n        int p[] = new int[n + 1]; //'previous' cost array, horizontally\n        int d[] = new int[n + 1]; // cost array, horizontally\n        int _d[]; //placeholder to assist in swapping p and d\n\n        // indexes into strings s and t\n        int i; // iterates through s\n        int j; // iterates through t\n\n        char t_j; // jth character of t\n\n        int cost; // cost\n\n        for (i = 0; i <= n; i++) {\n            p[i] = i;\n        }\n\n        for (j = 1; j <= m; j++) {\n            t_j = t.charAt(j - 1);\n            d[0] = j;\n\n            for (i = 1; i <= n; i++) {\n                cost = s.charAt(i - 1) == t_j ? 0 : 1;\n                // minimum of cell to the left+1, to the top+1, diagonally left and up +cost\n                d[i] = Math.min(Math.min(d[i - 1] + 1, p[i] + 1), p[i - 1] + cost);\n            }\n\n            // copy current distance counts to 'previous row' distance counts\n            _d = p;\n            p = d;\n            d = _d;\n        }\n\n        // our last action in the above loop was to switch d and p, so p now\n        // actually has the most recent cost counts\n        return p[n];\n    }"
+    },
+    {
+      "name": "getLevenshteinDistance",
+      "signature": "getLevenshteinDistance(CharSequence s, CharSequence t, int threshold)",
+      "code": "    public static int getLevenshteinDistance(CharSequence s, CharSequence t, int threshold) {\n        if (s == null || t == null) {\n            throw new IllegalArgumentException(\"Strings must not be null\");\n        }\n        if (threshold < 0) {\n            throw new IllegalArgumentException(\"Threshold must not be negative\");\n        }\n\n        /*\n        This implementation only computes the distance if it's less than or equal to the\n        threshold value, returning -1 if it's greater.  The advantage is performance: unbounded\n        distance is O(nm), but a bound of k allows us to reduce it to O(km) time by only \n        computing a diagonal stripe of width 2k + 1 of the cost table.\n        It is also possible to use this to compute the unbounded Levenshtein distance by starting\n        the threshold at 1 and doubling each time until the distance is found; this is O(dm), where\n        d is the distance.\n        \n        One subtlety comes from needing to ignore entries on the border of our stripe\n        eg.\n        p[] = |#|#|#|*\n        d[] =  *|#|#|#|\n        We must ignore the entry to the left of the leftmost member\n        We must ignore the entry above the rightmost member\n        \n        Another subtlety comes from our stripe running off the matrix if the strings aren't\n        of the same size.  Since string s is always swapped to be the shorter of the two, \n        the stripe will always run off to the upper right instead of the lower left of the matrix.\n        \n        As a concrete example, suppose s is of length 5, t is of length 7, and our threshold is 1.\n        In this case we're going to walk a stripe of length 3.  The matrix would look like so:\n        \n           1 2 3 4 5\n        1 |#|#| | | |\n        2 |#|#|#| | |\n        3 | |#|#|#| |\n        4 | | |#|#|#|\n        5 | | | |#|#|\n        6 | | | | |#|\n        7 | | | | | |\n\n        Note how the stripe leads off the table as there is no possible way to turn a string of length 5\n        into one of length 7 in edit distance of 1.\n        \n        Additionally, this implementation decreases memory usage by using two \n        single-dimensional arrays and swapping them back and forth instead of allocating\n        an entire n by m matrix.  This requires a few minor changes, such as immediately returning \n        when it's detected that the stripe has run off the matrix and initially filling the arrays with\n        large values so that entries we don't compute are ignored.\n\n        See Algorithms on Strings, Trees and Sequences by Dan Gusfield for some discussion.\n         */\n\n        int n = s.length(); // length of s\n        int m = t.length(); // length of t\n\n        // if one string is empty, the edit distance is necessarily the length of the other\n        if (n == 0) {\n            return m <= threshold ? m : -1;\n        } else if (m == 0) {\n            return n <= threshold ? n : -1;\n        }\n\n        if (n > m) {\n            // swap the two strings to consume less memory\n            CharSequence tmp = s;\n            s = t;\n            t = tmp;\n            n = m;\n            m = t.length();\n        }\n\n        int p[] = new int[n + 1]; // 'previous' cost array, horizontally\n        int d[] = new int[n + 1]; // cost array, horizontally\n        int _d[]; // placeholder to assist in swapping p and d\n\n        // fill in starting table values\n        int boundary = Math.min(n, threshold) + 1;\n        for (int i = 0; i < boundary; i++) {\n            p[i] = i;\n        }\n        // these fills ensure that the value above the rightmost entry of our \n        // stripe will be ignored in following loop iterations\n        Arrays.fill(p, boundary, p.length, Integer.MAX_VALUE);\n        Arrays.fill(d, Integer.MAX_VALUE);\n\n        // iterates through t\n        for (int j = 1; j <= m; j++) {\n            char t_j = t.charAt(j - 1); // jth character of t\n            d[0] = j;\n\n            // compute stripe indices, constrain to array size\n            int min = Math.max(1, j - threshold);\n            int max = Math.min(n, j + threshold);\n\n            // the stripe may lead off of the table if s and t are of different sizes\n            if (min > max) {\n                return -1;\n            }\n\n            // ignore entry left of leftmost\n            if (min > 1) {\n                d[min - 1] = Integer.MAX_VALUE;\n            }\n\n            // iterates through [min, max] in s\n            for (int i = min; i <= max; i++) {\n                if (s.charAt(i - 1) == t_j) {\n                    // diagonally left and up\n                    d[i] = p[i - 1];\n                } else {\n                    // 1 + minimum of cell to the left, to the top, diagonally left and up\n                    d[i] = 1 + Math.min(Math.min(d[i - 1], p[i]), p[i - 1]);\n                }\n            }\n\n            // copy current distance counts to 'previous row' distance counts\n            _d = p;\n            p = d;\n            d = _d;\n        }\n\n        // if p[n] is greater than the threshold, there's no guarantee on it being the correct\n        // distance\n        if (p[n] <= threshold) {\n            return p[n];\n        } else {\n            return -1;\n        }\n    }"
+    },
+    {
+      "name": "startsWith",
+      "signature": "startsWith(CharSequence str, CharSequence prefix)",
+      "code": "    public static boolean startsWith(CharSequence str, CharSequence prefix) {\n        return startsWith(str, prefix, false);\n    }"
+    },
+    {
+      "name": "startsWithIgnoreCase",
+      "signature": "startsWithIgnoreCase(CharSequence str, CharSequence prefix)",
+      "code": "    public static boolean startsWithIgnoreCase(CharSequence str, CharSequence prefix) {\n        return startsWith(str, prefix, true);\n    }"
+    },
+    {
+      "name": "startsWith",
+      "signature": "startsWith(CharSequence str, CharSequence prefix, boolean ignoreCase)",
+      "code": "    private static boolean startsWith(CharSequence str, CharSequence prefix, boolean ignoreCase) {\n        if (str == null || prefix == null) {\n            return (str == null && prefix == null);\n        }\n        if (prefix.length() > str.length()) {\n            return false;\n        }\n        return CharSequenceUtils.regionMatches(str, ignoreCase, 0, prefix, 0, prefix.length());\n    }"
+    },
+    {
+      "name": "startsWithAny",
+      "signature": "startsWithAny(CharSequence string, CharSequence searchStrings)",
+      "code": "    public static boolean startsWithAny(CharSequence string, CharSequence... searchStrings) {\n        if (isEmpty(string) || ArrayUtils.isEmpty(searchStrings)) {\n            return false;\n        }\n        for (int i = 0; i < searchStrings.length; i++) {\n            CharSequence searchString = searchStrings[i];\n            if (StringUtils.startsWith(string, searchString)) {\n                return true;\n            }\n        }\n        return false;\n    }"
+    },
+    {
+      "name": "endsWith",
+      "signature": "endsWith(CharSequence str, CharSequence suffix)",
+      "code": "    public static boolean endsWith(CharSequence str, CharSequence suffix) {\n        return endsWith(str, suffix, false);\n    }"
+    },
+    {
+      "name": "endsWithIgnoreCase",
+      "signature": "endsWithIgnoreCase(CharSequence str, CharSequence suffix)",
+      "code": "    public static boolean endsWithIgnoreCase(CharSequence str, CharSequence suffix) {\n        return endsWith(str, suffix, true);\n    }"
+    },
+    {
+      "name": "endsWith",
+      "signature": "endsWith(CharSequence str, CharSequence suffix, boolean ignoreCase)",
+      "code": "    private static boolean endsWith(CharSequence str, CharSequence suffix, boolean ignoreCase) {\n        if (str == null || suffix == null) {\n            return str == null && suffix == null;\n        }\n        if (suffix.length() > str.length()) {\n            return false;\n        }\n        int strOffset = str.length() - suffix.length();\n        return CharSequenceUtils.regionMatches(str, ignoreCase, strOffset, suffix, 0, suffix.length());\n    }"
+    },
+    {
+      "name": "normalizeSpace",
+      "signature": "normalizeSpace(String str)",
+      "code": "    public static String normalizeSpace(String str) {\n        if (str == null) {\n            return null;\n        }\n        return WHITESPACE_BLOCK.matcher(trim(str)).replaceAll(\" \");\n    }"
+    },
+    {
+      "name": "endsWithAny",
+      "signature": "endsWithAny(CharSequence string, CharSequence searchStrings)",
+      "code": "    public static boolean endsWithAny(CharSequence string, CharSequence... searchStrings) {\n        if (isEmpty(string) || ArrayUtils.isEmpty(searchStrings)) {\n            return false;\n        }\n        for (int i = 0; i < searchStrings.length; i++) {\n            CharSequence searchString = searchStrings[i];\n            if (StringUtils.endsWith(string, searchString)) {\n                return true;\n            }\n        }\n        return false;\n    }"
+    }
+  ]
+}

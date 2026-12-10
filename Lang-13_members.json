@@ -1,0 +1,31 @@
+{
+  "fields": [],
+  "constructors": [],
+  "methods": [
+    {
+      "name": "clone",
+      "signature": "clone(T object)",
+      "code": "    public static <T extends Serializable> T clone(T object) {\n        if (object == null) {\n            return null;\n        }\n        byte[] objectData = serialize(object);\n        ByteArrayInputStream bais = new ByteArrayInputStream(objectData);\n\n        ClassLoaderAwareObjectInputStream in = null;\n        try {\n            // stream closed in the finally\n            in = new ClassLoaderAwareObjectInputStream(bais, object.getClass().getClassLoader());\n            /*\n             * when we serialize and deserialize an object,\n             * it is reasonable to assume the deserialized object\n             * is of the same type as the original serialized object\n             */\n            @SuppressWarnings(\"unchecked\") // see above\n            T readObject = (T) in.readObject();\n            return readObject;\n\n        } catch (ClassNotFoundException ex) {\n            throw new SerializationException(\"ClassNotFoundException while reading cloned object data\", ex);\n        } catch (IOException ex) {\n            throw new SerializationException(\"IOException while reading cloned object data\", ex);\n        } finally {\n            try {\n                if (in != null) {\n                    in.close();\n                }\n            } catch (IOException ex) {\n                throw new SerializationException(\"IOException on closing cloned object data InputStream.\", ex);\n            }\n        }\n    }"
+    },
+    {
+      "name": "serialize",
+      "signature": "serialize(Serializable obj, OutputStream outputStream)",
+      "code": "    public static void serialize(Serializable obj, OutputStream outputStream) {\n        if (outputStream == null) {\n            throw new IllegalArgumentException(\"The OutputStream must not be null\");\n        }\n        ObjectOutputStream out = null;\n        try {\n            // stream closed in the finally\n            out = new ObjectOutputStream(outputStream);\n            out.writeObject(obj);\n\n        } catch (IOException ex) {\n            throw new SerializationException(ex);\n        } finally {\n            try {\n                if (out != null) {\n                    out.close();\n                }\n            } catch (IOException ex) { // NOPMD\n                // ignore close exception\n            }\n        }\n    }"
+    },
+    {
+      "name": "serialize",
+      "signature": "serialize(Serializable obj)",
+      "code": "    public static byte[] serialize(Serializable obj) {\n        ByteArrayOutputStream baos = new ByteArrayOutputStream(512);\n        serialize(obj, baos);\n        return baos.toByteArray();\n    }"
+    },
+    {
+      "name": "deserialize",
+      "signature": "deserialize(InputStream inputStream)",
+      "code": "    public static Object deserialize(InputStream inputStream) {\n        if (inputStream == null) {\n            throw new IllegalArgumentException(\"The InputStream must not be null\");\n        }\n        ObjectInputStream in = null;\n        try {\n            // stream closed in the finally\n            in = new ObjectInputStream(inputStream);\n            return in.readObject();\n\n        } catch (ClassNotFoundException ex) {\n            throw new SerializationException(ex);\n        } catch (IOException ex) {\n            throw new SerializationException(ex);\n        } finally {\n            try {\n                if (in != null) {\n                    in.close();\n                }\n            } catch (IOException ex) { // NOPMD\n                // ignore close exception\n            }\n        }\n    }"
+    },
+    {
+      "name": "deserialize",
+      "signature": "deserialize(byte objectData)",
+      "code": "    public static Object deserialize(byte[] objectData) {\n        if (objectData == null) {\n            throw new IllegalArgumentException(\"The byte[] must not be null\");\n        }\n        ByteArrayInputStream bais = new ByteArrayInputStream(objectData);\n        return deserialize(bais);\n    }"
+    }
+  ]
+}

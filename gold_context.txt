@@ -1,0 +1,67 @@
+Lang-1: org.apache.commons.lang3.math.NumberUtils
+  buggy method: createNumber(String)
+  gold context:
+    - createInteger(String)
+    - createLong(String)
+    - createBigInteger(String)
+    - isAllZeros(String)
+    - isDigits(String)
+  not needed:
+    - NumberUtils() constructor (createNumber is static)
+    - static final LONG_ZERO etc. (unused by createNumber)
+    - StringUtils.isBlank (external, not in this class)
+
+Chart-1: org.jfree.chart.renderer.category.AbstractCategoryItemRenderer
+  buggy method: getLegendItem(int datasetIndex, int series)
+  gold context:
+    - isSeriesVisible(int)              (superclass method — the culprit)
+    - isSeriesVisibleInLegend(int)      (superclass method — the correct check)
+    - getPlot()                          (returns this.plot field)
+    - legendItemLabelGenerator (field)
+    - legendItemToolTipGenerator (field)
+    - legendItemURLGenerator (field)
+    - lookupLegendShape(int)            (inherited)
+    - lookupSeriesPaint(int)            (inherited)
+    - lookupSeriesOutlinePaint(int)     (inherited)
+    - lookupSeriesOutlineStroke(int)    (inherited)
+    - lookupLegendTextFont(int)         (inherited)
+    - lookupLegendTextPaint(int)        (inherited)
+  not needed:
+    - getLegendItems()                  (caller, not the buggy method itself)
+    - drawDomainMarker / drawRangeMarker / all the drawing methods (unrelated)
+    - the item-label / tooltip / URL generator fields (not used by getLegendItem's bug)
+
+Lang-4: org.apache.commons.lang3.text.translate.LookupTranslator
+  buggy method: translate(CharSequence, int, Writer)
+  gold context:
+    - lookupMap (field)
+    - shortest (field)
+    - longest (field)
+    - LookupTranslator(CharSequence[]...) constructor (sets the fields)
+  not needed:
+    - CharSequenceTranslator superclass (external)
+
+Math-2: org.apache.commons.math3.distribution.HypergeometricDistribution
+  buggy method: sample(int) — inherited, relies on getSupportLowerBound/getSupportUpperBound
+  gold context:
+    - getSupportLowerBound()
+    - getSupportUpperBound()
+    - getDomain(int, int, int)
+    - getLowerDomain(int, int, int)
+    - getUpperDomain(int, int)
+    - getSampleSize()
+    - getNumberOfSuccesses()
+    - getPopulationSize()
+  not needed:
+    - probability(int) / cumulativeProbability(int) (not used by sampling path)
+    - the two constructors
+
+Lang-3: org.apache.commons.lang3.math.NumberUtils
+  buggy method: createNumber(String)
+  gold context:
+    - createFloat(String)
+    - createDouble(String)
+    - createBigDecimal(String)
+    - isAllZeros(String)
+  not needed:
+    - isDigits(String) (not used in the decimal-precision branch)
